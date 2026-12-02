@@ -19,7 +19,7 @@ export function PhoneField({ id, label, codeLabel }: Props) {
           autoComplete="tel-country-code"
         >
           {PHONE_COUNTRIES.map((c) => (
-            <option key={c.iso} value={c.iso} className="bg-bg">
+            <option key={c.iso} value={c.iso} className="bg-panel text-fg">
               {c.flag} {c.dial}
             </option>
           ))}
