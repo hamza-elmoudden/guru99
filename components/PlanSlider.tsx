@@ -39,7 +39,7 @@ export function PlanSlider({ children, prev, next }: { children: React.ReactNode
 
 
   const arrow =
-    "z-10 flex size-10 cursor-pointer md:absolute md:top-1/2 md:-translate-y-1/2 items-center justify-center rounded-full border border-line-strong bg-panel/90 text-fg shadow-card backdrop-blur transition hover:border-primary hover:bg-elevated";
+    "z-10 flex size-10 cursor-pointer md:absolute md:top-1/2 md:-translate-y-1/2 items-center justify-center rounded-full border border-line-strong bg-panel text-heading shadow-card transition hover:border-line-bold hover:bg-primary hover:text-on-primary";
 
   return (
     <div
