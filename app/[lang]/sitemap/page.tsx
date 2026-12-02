@@ -4,7 +4,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { formatDate } from "@/components/PostCard";
 import { WaveDivider } from "@/components/WaveDivider";
-import { LOCALES, localePath, preferredLocale, type Locale } from "@/lib/i18n";
+import { LANGUAGE_NAMES, LOCALES, localePath, preferredLocale, type Locale } from "@/lib/i18n";
 import { ORG_ID, WEBSITE_ID } from "@/lib/jsonld";
 import { getI18n } from "@/lib/locale";
 import { absoluteUrl, getRouteIndex, type RouteEntry, type Section } from "@/lib/routes";
@@ -23,8 +23,6 @@ const SECTIONS: { key: Section; icon: string }[] = [
   { key: "plans", icon: "📺" },
   { key: "blog", icon: "📰" },
 ];
-
-const LANGUAGE_NAMES: Record<Locale, string> = { fi: "Suomi", en: "English" };
 
 // Width + columns follow the number of non-empty sections, so the grid never shows empty columns.
 const LAYOUT: Record<number, string> = {
@@ -97,7 +95,7 @@ export default async function SitemapPage() {
             <nav key={key} aria-labelledby={`sitemap-${key}`} className={`${card} overflow-hidden`}>
               <h2
                 id={`sitemap-${key}`}
-                className="flex items-center gap-3 border-b border-line bg-white/[0.02] px-6 py-5 text-[1.05rem] font-semibold tracking-[-0.01em] text-white max-[480px]:px-5"
+                className="flex items-center gap-3 border-b border-line bg-elevated px-6 py-5 text-[1.05rem] font-semibold tracking-[-0.01em] text-heading max-[480px]:px-5"
               >
                 <span className={`${featureIcon} size-9 min-w-9`} aria-hidden>
                   {icon}
@@ -116,7 +114,7 @@ export default async function SitemapPage() {
                       <Link
                         href={localePath(target, entry.path)}
                         hrefLang={target}
-                        className="group flex min-w-0 flex-1 items-center gap-3 rounded-lg px-4 py-3 text-[0.93rem] text-fg/85 transition-colors duration-200 hover:bg-elevated hover:text-white focus-visible:bg-elevated max-[480px]:px-3"
+                        className="group flex min-w-0 flex-1 items-center gap-3 rounded-lg px-4 py-3 text-[0.93rem] text-fg transition-colors duration-200 hover:bg-elevated hover:text-heading focus-visible:bg-elevated max-[480px]:px-3"
                       >
                         <span className="min-w-0 flex-1">
                           <span className="block break-words">{label(entry)}</span>
@@ -124,7 +122,7 @@ export default async function SitemapPage() {
                         </span>
                         <span
                           aria-hidden
-                          className="shrink-0 text-subtle transition duration-200 group-hover:translate-x-0.5 group-hover:text-primary-soft"
+                          className="shrink-0 text-subtle transition duration-200 group-hover:translate-x-0.5 group-hover:text-secondary"
                         >
                           →
                         </span>
@@ -143,8 +141,8 @@ export default async function SitemapPage() {
                               aria-current={l === locale ? "page" : undefined}
                               className={`rounded-md border px-1.5 py-0.5 text-[0.7rem] font-semibold tracking-[0.04em] transition-colors duration-200 ${
                                 l === locale
-                                  ? "border-primary/40 bg-primary/15 text-primary-soft"
-                                  : "border-line-strong text-subtle hover:border-white/25 hover:text-fg"
+                                  ? "border-secondary/25 bg-badge-bg text-badge-fg"
+                                  : "border-line-strong text-subtle hover:border-line-bold hover:text-heading"
                               }`}
                             >
                               {l.toUpperCase()}
@@ -153,7 +151,7 @@ export default async function SitemapPage() {
                             <span
                               key={l}
                               title={ui.sitemap.otherLanguage}
-                              className="rounded-md border border-dashed border-line px-1.5 py-0.5 text-[0.7rem] font-semibold tracking-[0.04em] text-subtle/50 line-through"
+                              className="rounded-md border border-dashed border-line px-1.5 py-0.5 text-[0.7rem] font-semibold tracking-[0.04em] text-subtle/60 line-through"
                             >
                               {l.toUpperCase()}
                             </span>
@@ -175,7 +173,7 @@ export default async function SitemapPage() {
             </span>
           )}
           {updated && <span aria-hidden>·</span>}
-          <a href={`${siteUrl}/sitemap.xml`} className="underline-offset-4 transition-colors hover:text-fg hover:underline">
+          <a href={`${siteUrl}/sitemap.xml`} className="underline-offset-4 transition-colors hover:text-heading hover:underline">
             {ui.sitemap.xml}
           </a>
         </p>
