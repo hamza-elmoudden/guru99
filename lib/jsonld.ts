@@ -1,5 +1,5 @@
 // JSON-LD builders following the shapes in schema_query/schema.js.txt.
-import { localePath, t, type Locale } from "./i18n";
+import { INTL_LOCALES, LOCALES, localePath, t, type Locale } from "./i18n";
 import { siteUrl } from "./sanity/env";
 import { hasImage, urlFor } from "./sanity/image";
 import type { ContactInfo, FaqPage, Plan } from "./sanity/types";
@@ -7,6 +7,8 @@ import { SITE_NAME, currencyCode, whatsappLink } from "./site";
 
 export const ORG_ID = `${siteUrl}/#organization`;
 export const WEBSITE_ID = `${siteUrl}/#website`;
+/** Brand logo: the app icon (app/icon.svg), served by Next at /icon.svg. */
+const LOGO_URL = `${siteUrl}/icon.svg`;
 
 export function organizationNode(contact: ContactInfo, locale: Locale, description?: string) {
   const sameAs = [contact?.facebook, whatsappLink(contact)].filter(Boolean);
@@ -15,6 +17,8 @@ export function organizationNode(contact: ContactInfo, locale: Locale, descripti
     "@id": ORG_ID,
     name: SITE_NAME,
     url: siteUrl,
+    logo: { "@type": "ImageObject", "@id": `${siteUrl}/#logo`, url: LOGO_URL, contentUrl: LOGO_URL, caption: SITE_NAME },
+    image: { "@id": `${siteUrl}/#logo` },
     description: description || undefined,
     email: contact?.email || undefined,
     contactPoint: {
@@ -23,9 +27,16 @@ export function organizationNode(contact: ContactInfo, locale: Locale, descripti
       url: `${siteUrl}${localePath(locale, "/contact")}`,
       telephone: contact?.whatsapp || undefined,
       email: contact?.email || undefined,
+      areaServed: MARKET_COUNTRIES,
+      availableLanguage: LOCALES.map((l) => INTL_LOCALES[l]),
     },
+    areaServed: areaServedNode(),
     sameAs: sameAs.length ? sameAs : undefined,
   };
+}
+
+function areaServedNode() {
+  return MARKET_COUNTRIES.map((country) => ({ "@type": "Country", name: COUNTRY_NAMES[country], identifier: country }));
 }
 
 export function websiteNode(locale: Locale) {
@@ -57,6 +68,7 @@ export function productNode(plan: Plan, locale: Locale) {
       price: plan.price != null ? plan.price.toFixed(2) : undefined,
       priceCurrency: currencyCode(plan.currency),
       availability: "https://schema.org/InStock",
+      eligibleRegion: areaServedNode(),
       itemCondition: "https://schema.org/NewCondition",
       seller: { "@id": ORG_ID },
       shippingDetails: shippingDetailsNode(plan),
@@ -81,8 +93,14 @@ function ratingNode(plan: Plan) {
   };
 }
 
-/** Countries the offer is sold to (shipping destination and return policy). */
-const MARKET_COUNTRY = "CA";
+/** Countries the service is sold to: Belgium, France, Netherlands, Germany (ISO 3166-1 alpha-2). */
+export const MARKET_COUNTRIES = ["BE", "FR", "NL", "DE"] as const;
+const COUNTRY_NAMES: Record<(typeof MARKET_COUNTRIES)[number], string> = {
+  BE: "Belgium",
+  FR: "France",
+  NL: "Netherlands",
+  DE: "Germany",
+};
 /** Refund window in days; keep in sync with the policy page text in lib/i18n.ts. */
 export const REFUND_DAYS = 6;
 
@@ -91,7 +109,7 @@ function shippingDetailsNode(plan: Plan) {
   return {
     "@type": "OfferShippingDetails",
     shippingRate: { "@type": "MonetaryAmount", value: 0, currency: currencyCode(plan.currency) },
-    shippingDestination: { "@type": "DefinedRegion", addressCountry: MARKET_COUNTRY },
+    shippingDestination: MARKET_COUNTRIES.map((country) => ({ "@type": "DefinedRegion", addressCountry: country })),
     deliveryTime: {
       "@type": "ShippingDeliveryTime",
       handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 1, unitCode: "DAY" },
@@ -103,7 +121,7 @@ function shippingDetailsNode(plan: Plan) {
 function returnPolicyNode(locale: Locale) {
   return {
     "@type": "MerchantReturnPolicy",
-    applicableCountry: MARKET_COUNTRY,
+    applicableCountry: MARKET_COUNTRIES,
     returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
     merchantReturnDays: REFUND_DAYS,
     returnFees: "https://schema.org/FreeReturn",
