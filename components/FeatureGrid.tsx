@@ -10,12 +10,13 @@ export type FeatureText = { stat: string; title: string; text: string };
  * (the copy lives there so both locales stay in sync). Edit icon/accent here.
  */
 const FEATURES = [
-  { Icon: IconTv, accent: "#f43f5e" },
-  { Icon: IconFilm, accent: "#a855f7" },
-  { Icon: IconTrophy, accent: "#38bdf8" },
-  { Icon: IconMonitor4k, accent: "#ec4899" },
-  { Icon: IconDevices, accent: "#3b82f6" },
-  { Icon: IconClock, accent: "#fb7185" },
+  // One accent for every card (single-accent design system); edit --icon-primary to recolour.
+  { Icon: IconTv, accent: "var(--icon-primary)" },
+  { Icon: IconFilm, accent: "var(--icon-primary)" },
+  { Icon: IconTrophy, accent: "var(--icon-primary)" },
+  { Icon: IconMonitor4k, accent: "var(--icon-primary)" },
+  { Icon: IconDevices, accent: "var(--icon-primary)" },
+  { Icon: IconClock, accent: "var(--icon-primary)" },
 ] as const;
 
 /** Feeds the cursor position to the card's spotlight gradient. */
@@ -64,12 +65,12 @@ export function FeatureGrid({ items }: { items: readonly FeatureText[] }) {
               <div className="feature-icon">
                 <Icon size={28} aria-hidden />
               </div>
-              <span className="rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-[13px] font-semibold whitespace-nowrap text-slate-300">
+              <span className="rounded-full border border-secondary/15 bg-badge-bg px-3.5 py-1.5 text-[13px] font-semibold whitespace-nowrap text-badge-fg">
                 {item.stat}
               </span>
             </div>
-            <h3 className="mt-10 text-[22px] leading-tight font-bold text-white">{item.title}</h3>
-            <p className="mt-3 text-base leading-[1.75] text-[#94a3b8]">{item.text}</p>
+            <h3 className="mt-10 text-[22px] leading-tight font-bold text-heading">{item.title}</h3>
+            <p className="mt-3 text-base leading-[1.75] text-muted">{item.text}</p>
           </li>
         );
       })}
