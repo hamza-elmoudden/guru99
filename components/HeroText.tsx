@@ -3,11 +3,31 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 
-const CARET = "#d0a616"; // spot highlight
+const CARET = "var(--accent-text)"; // indigo caret on the dark hero
+
+const HIGHLIGHT = /4K\s*(?:&|and|et|en|und)\s*HD/i;
+
+/** Indexes of the words that get the accent gradient. */
+function accentWords(text: string, words: string[]) {
+  const set = new Set<number>();
+  const m = HIGHLIGHT.exec(text);
+  if (m) {
+    let pos = 0;
+    words.forEach((w, i) => {
+      const end = pos + w.length;
+      if (end > m.index && pos < m.index + m[0].length) set.add(i);
+      pos = end + 1;
+    });
+  } else if (words.length > 1) {
+    set.add(words.length - 1);
+  }
+  return set;
+}
 
 /**
  * Hero headline: types itself in once, then the caret blinks out.
- * The last word carries the accent gradient; the rest uses the heading gradient.
+ * "4K & HD" (any locale's "&"/"and"/"et"/"en"/"und") carries the accent gradient, falling back to the
+ * last word when the headline does not contain it; the rest uses the heading gradient.
  * Without JS (or with reduced motion) the full headline renders immediately.
  */
 export function HeroTitle({ text, className }: { text: string; className?: string }) {
@@ -48,15 +68,14 @@ export function HeroTitle({ text, className }: { text: string; className?: strin
   }, [text]);
 
   const words = text.split(" ");
+  const accent = accentWords(text, words);
   return (
     <h1 ref={ref} className={className} aria-label={text}>
       {words.map((w, i) => (
         <span
           key={i}
           aria-hidden
-          className={`inline-block whitespace-nowrap ${
-            i === words.length - 1 && words.length > 1 ? "text-gradient-accent" : "text-gradient-heading"
-          }`}
+          className={`inline-block whitespace-nowrap ${accent.has(i) ? "text-gradient-accent" : "text-gradient-heading"}`}
         >
           {Array.from(w).map((c, j) => (
             <span key={j} className="hc">
