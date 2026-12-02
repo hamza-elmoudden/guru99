@@ -55,9 +55,9 @@ export default async function AboutPage() {
       <PageHero label={ui.about.label} title={title} />
       <ChannelsSlider />
       <WaveDivider variant="f" />
-      <InfoSections sections={sections} features={features} leaves />
+      <InfoSections sections={sections} features={features} />
       <WaveDivider variant="g" />
-      <PricingSection plans={plans} section={planSection} leaves />
+      <PricingSection plans={plans} section={planSection} surface="tint" />
     </>
   );
 }
