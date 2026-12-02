@@ -1,15 +1,15 @@
 /**
- * Section seam: a 1px gradient hairline with a soft bloom, Linear-style.
+ * Section seam: a 1px gradient hairline with a soft bloom.
  * Variants alternate between the generic (`primary`) and matching (`secondary`)
  * gradients so consecutive seams don't look identical.
  */
 const VARIANTS = {
   a: { gradient: "bg-gradient-secondary", glow: "bg-gradient-secondary" },
   b: { gradient: "bg-gradient-primary", glow: "bg-gradient-primary" },
-  c: { gradient: "bg-gradient-secondary", glow: "bg-primary" },
+  c: { gradient: "bg-gradient-secondary", glow: "bg-highlight" },
   d: { gradient: "bg-gradient-primary", glow: "bg-gradient-secondary" },
   e: { gradient: "bg-gradient-secondary", glow: "bg-gradient-primary" },
-  f: { gradient: "bg-gradient-primary", glow: "bg-primary" },
+  f: { gradient: "bg-gradient-primary", glow: "bg-highlight" },
   g: { gradient: "bg-gradient-secondary", glow: "bg-gradient-secondary" },
 } as const;
 
