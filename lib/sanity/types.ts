@@ -1,7 +1,7 @@
 // Mirrors the Studio schema in ../sanit-iptv/schemaTypes.
-// Every translatable field is a `localeString` / `localeText` object: { fi, en } (fi is the Studio default).
+// Every translatable field is a `localeString` / `localeText` object: { en, fr, nl, de } (en is the Studio default).
 
-export type LocaleValue = { fi?: string; en?: string } | null | undefined;
+export type LocaleValue = { en?: string; fr?: string; nl?: string; de?: string } | null | undefined;
 
 export type SanityImage = {
   _type?: "image";
@@ -107,7 +107,7 @@ export type Post = {
 
 /** Shape of ROUTE_INDEX_QUERY (only what sitemaps and static params need). */
 type Indexing = { _updatedAt: string; noIndex: boolean; canonicalUrl?: string | null };
-type Availability = { fi: boolean; en: boolean };
+type Availability = { en: boolean; fr: boolean; nl: boolean; de: boolean };
 
 export type RouteIndexData = {
   singletons: (Indexing & { _type: "homePage" | "aboutPage" | "faqPage" | "blogPage" | "contactInfo" })[];
