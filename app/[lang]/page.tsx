@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { ChannelsSlider } from "@/components/ChannelsSlider";
 import { FaqSection } from "@/components/FaqSection";
 import { FeaturesSection } from "@/components/FeaturesSection";
+import { FreeTrialSection } from "@/components/FreeTrialSection";
 import { Hero } from "@/components/Hero";
 import { InfoSections } from "@/components/InfoSections";
 import { MoviesSlider } from "@/components/MoviesSlider";
 import { JsonLd } from "@/components/JsonLd";
 import { WaveDivider } from "@/components/WaveDivider";
 import { PricingSection } from "@/components/PricingSection";
+import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { getFaqPage, getHomePage, getInfoSections, getPlanSection, getPlans } from "@/lib/data";
 import { getI18n } from "@/lib/locale";
 import { faqNode, graph, productNode } from "@/lib/jsonld";
@@ -42,12 +44,14 @@ export default async function HomePage() {
       {jsonLd["@graph"].length > 0 && <JsonLd data={jsonLd} />}
       <Hero home={home} />
       <ChannelsSlider />
-      <InfoSections sections={infoSections} leaves mockup />
+      <InfoSections sections={infoSections} mockup />
       <FeaturesSection />
       <WaveDivider />
       <MoviesSlider />
       <WaveDivider variant="b" />
-      <PricingSection plans={plans} section={planSection} leaves />
+      <TestimonialsSection />
+      <FreeTrialSection />
+      <PricingSection plans={plans} section={planSection} />
       <WaveDivider />
       <FaqSection faq={faq} />
     </>
