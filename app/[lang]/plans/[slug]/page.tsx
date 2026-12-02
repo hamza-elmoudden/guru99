@@ -68,7 +68,7 @@ async function PlanDetails({ params }: Pick<PageProps<"/[lang]/plans/[slug]">, "
             {ui.order.back}
           </Link>
           {card.imageUrl && (
-            <div className="relative mb-10 aspect-[16/10] overflow-hidden rounded-2xl border border-line bg-elevated shadow-[0_30px_60px_-24px_rgb(0_0_0/0.8)]">
+            <div className="relative mb-10 aspect-[16/10] overflow-hidden rounded-2xl border border-line bg-elevated shadow-media">
               <Image src={card.imageUrl} alt={card.imageAlt} fill priority sizes="(max-width: 1024px) 100vw, 560px" />
             </div>
           )}
