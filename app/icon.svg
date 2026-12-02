@@ -1,8 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs><clipPath id="r"><rect width="64" height="64" rx="12"/></clipPath></defs>
+  <defs>
+    <clipPath id="r"><rect width="64" height="64" rx="12"/></clipPath>
+    <linearGradient id="g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#007665"/>
+      <stop offset="0.55" stop-color="#005b4d"/>
+      <stop offset="1" stop-color="#2f4858"/>
+    </linearGradient>
+  </defs>
   <g clip-path="url(#r)">
-    <rect width="64" height="64" fill="#fff"/>
-    <rect y="23" width="64" height="18" fill="#002f6c"/>
-    <rect x="16" width="18" height="64" fill="#002f6c"/>
+    <rect width="64" height="64" fill="url(#g)"/>
+    <rect x="12" y="16" width="40" height="28" rx="5" fill="none" stroke="#ffefca" stroke-width="4"/>
+    <path d="M28 24.5v11l9-5.5z" fill="#f7db97"/>
+    <path d="M24 50h16" stroke="#ffefca" stroke-width="4" stroke-linecap="round"/>
   </g>
 </svg>
