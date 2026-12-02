@@ -104,7 +104,7 @@ async function PostDetails({ params }: Pick<PageProps<"/[lang]/blog/[slug]">, "p
         </p>
       )}
       {cover && (
-        <div className="relative mb-12 aspect-video overflow-hidden rounded-2xl border border-line shadow-[0_30px_60px_-24px_rgb(0_0_0/0.8)]">
+        <div className="relative mb-12 aspect-video overflow-hidden rounded-2xl border border-line shadow-media">
           <Image src={cover} alt={altText(ui.alt.post, title)} fill priority sizes="(max-width: 800px) 100vw, 760px" />
         </div>
       )}
