@@ -2,10 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { getI18n } from "@/lib/locale";
 import type { HomePage } from "@/lib/sanity/types";
-import { btnLarge, btnOutline, btnPrimary } from "@/lib/ui";
+import { btnAccent, btnLarge, btnOutline } from "@/lib/ui";
 import { HeroReveal, HeroTitle } from "@/components/HeroText";
 import { IconArrowRight, IconPlay } from "@/components/Icons";
-import heroImage from "@/public/candaherosection.jpeg";
+import heroImage from "@/public/hero-smart-tv.jpeg";
 
 export async function Hero({ home }: { home: HomePage }) {
   const { ui, tr, href } = await getI18n();
@@ -15,9 +15,9 @@ export async function Hero({ home }: { home: HomePage }) {
   return (
     <section
       id="hero"
-      className="relative isolate -mt-[calc(var(--nav-h)+env(safe-area-inset-top,0px))] flex min-h-svh items-center overflow-hidden pt-[calc(var(--nav-h)+env(safe-area-inset-top,0px))]"
+      className="surface-dark relative isolate -mt-[calc(var(--nav-h)+env(safe-area-inset-top,0px))] flex min-h-svh items-center overflow-hidden bg-bg pt-[calc(var(--nav-h)+env(safe-area-inset-top,0px))]"
     >
-      {/* Background: photo kept as texture, the generic gradient as an aurora, a faint grid, fade to page. */}
+      {/* Background: the photo as a subtle texture under a dark overlay that melts into the page canvas, plus two radial glows (plain gradients, no blur filter). */}
       <Image
         src={heroImage}
         alt={ui.alt.hero}
@@ -25,24 +25,22 @@ export async function Hero({ home }: { home: HomePage }) {
         priority
         placeholder="blur"
         sizes="100vw"
-        className="-z-20 object-cover opacity-30 saturate-[0.85]"
+        className="-z-20 object-cover opacity-30"
       />
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-linear-to-r from-bg via-bg/85 to-bg/50" />
-        <div className="absolute -top-[30%] -right-[15%] h-[90%] w-[75%] animate-aurora rounded-[50%] bg-gradient-primary opacity-35 blur-[120px] motion-reduce:animate-none max-md:-right-[40%] max-md:w-[120%]" />
-        <div className="absolute -bottom-[35%] -left-[10%] h-[60%] w-[50%] rounded-[50%] bg-gradient-secondary opacity-20 blur-[120px]" />
-        <div className="absolute inset-0 bg-grid" />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent to-bg" />
+        <div className="absolute inset-0 bg-hero-scrim" />
+        <div className="glow-indigo absolute -top-[25%] -left-[10%] h-[85%] w-[70%] max-md:w-[140%]" />
+        <div className="glow-violet absolute -right-[15%] -bottom-[20%] h-[75%] w-[65%] max-md:w-[140%]" />
       </div>
 
       <div className="mx-auto w-full max-w-[1200px] px-6 py-24 md:px-8 max-[480px]:px-4 max-[480px]:py-16">
         <div className="max-w-[760px]">
           <Link
             href={href("/#plans")}
-            className="group mb-8 inline-flex items-center gap-2.5 rounded-full border border-line-strong bg-panel/70 py-1 pr-3 pl-1 text-[0.8rem] font-medium text-muted backdrop-blur transition-colors hover:border-white/25 hover:text-fg"
+            className="group mb-8 inline-flex items-center gap-2.5 rounded-full border border-line-strong bg-white/[0.04] py-1 pr-3 pl-1 text-[0.8rem] font-medium text-muted transition-colors duration-200 hover:border-line-bold hover:text-heading"
           >
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-highlight/30 bg-highlight/12 px-2 py-0.5 text-highlight">
-              <span className="size-1.5 animate-pulse-dot rounded-full bg-highlight" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-secondary/30 bg-secondary/10 px-2 py-0.5 text-secondary">
+              <span className="size-1.5 animate-pulse-dot rounded-full bg-secondary" />
               {ui.hero.live}
             </span>
             {ui.hero.badge}
@@ -51,13 +49,13 @@ export async function Hero({ home }: { home: HomePage }) {
 
           <HeroTitle
             text={title}
-            className="mb-6 text-[clamp(2.4rem,6vw,4.5rem)] leading-[1.04] font-semibold tracking-[-0.04em] text-white"
+            className="mb-6 text-[clamp(2.5rem,6.4vw,4.75rem)] leading-[1.04] font-extrabold tracking-[-0.045em] text-heading"
           />
           <HeroReveal>
-            <p className="mb-10 max-w-[580px] text-[1.125rem] leading-[1.7] text-muted max-[480px]:text-base">{desc}</p>
+            <p className="mb-10 max-w-[580px] text-[1.125rem] leading-[1.6] text-muted max-[480px]:text-base">{desc}</p>
 
             <div className="flex flex-wrap gap-3 max-[480px]:flex-col">
-              <Link href={href("/#plans")} className={`${btnPrimary} ${btnLarge}`}>
+              <Link href={href("/#plans")} className={`${btnAccent} ${btnLarge}`}>
                 <IconPlay size={16} />
                 {ui.explorePlans}
               </Link>
@@ -67,14 +65,14 @@ export async function Hero({ home }: { home: HomePage }) {
               </Link>
             </div>
 
-            <dl className="mt-16 grid max-w-[720px] grid-cols-4 gap-px overflow-hidden rounded-2xl border border-line bg-line backdrop-blur-md max-sm:grid-cols-2">
+            <dl className="mt-16 grid max-w-[720px] grid-cols-4 gap-px overflow-hidden rounded-2xl border border-line-strong bg-line shadow-float md:backdrop-blur-md max-sm:grid-cols-2">
               {ui.hero.stats.map(([num, label]) => (
                 <div
-                  className="flex flex-col-reverse gap-1.5 bg-bg/85 px-5 py-5"
+                  className="flex flex-col-reverse gap-1.5 bg-white/[0.04] px-5 py-5 md:bg-white/[0.05]"
                   key={label}
                 >
                   <dt className="text-[0.8rem] text-muted">{label}</dt>
-                  <dd className="text-[1.75rem] leading-none font-semibold tracking-[-0.03em] text-gradient-heading">{num}</dd>
+                  <dd className="text-[1.75rem] leading-none font-bold tracking-[-0.03em] text-gradient-accent">{num}</dd>
                 </div>
               ))}
             </dl>
