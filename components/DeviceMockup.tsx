@@ -110,35 +110,177 @@ export const DEVICE_MOCKUP_CONTENT: Record<Locale, MockupContent> = {
     playLabel: (title) => `Play ${title}`,
     scrollLabel: "Scroll to the next section",
   },
-  fi: {
-    stream: "4K HEVC -striimi • 28,4 Mbps",
-    tabsLabel: "Sisältötyyppi",
+  fr: {
+    stream: "Flux 4K HEVC • 28,4 Mbps",
+    tabsLabel: "Type de contenu",
     tabs: [
       {
         id: "movies",
-        label: "Elokuvat 4K",
+        label: "Films 4K",
         screen: {
           image: IMAGES.movies,
-          alt: "Kaupunkien valot maapallolla avaruudesta yöllä kuvattuna",
-          badge: "4K-ENSI-ILTA",
+          alt: "Lumières des villes sur Terre vues de l'orbite la nuit",
+          badge: "AVANT-PREMIÈRE 4K",
           badgeAlt: "DOLBY ATMOS",
-          eyebrow: "Tilausvideo • Ultra HD -suurelokuva",
+          eyebrow: "À la demande • Blockbuster Ultra HD",
           title: "Cyber Horizon: Beyond the Orbit",
-          meta: "2026 • Sci-fi / Trilleri • 2160p HDR10+ • Useita ääniraitoja ja tekstityksiä",
+          meta: "2026 • Science-fiction / Thriller • 2160p HDR10+ • Multi-audio et sous-titres",
           status: "LIVE / 60FPS",
         },
       },
       {
         id: "sports",
-        label: "Live-urheilu",
+        label: "Sport en direct",
         screen: {
           image: IMAGES.sports,
-          alt: "Jalkapalloilija potkaisemassa palloa vihreällä kentällä",
-          badge: "SUORA",
-          badgeAlt: "MONIKAMERA",
-          eyebrow: "Live-urheilu • 4K 60FPS",
-          title: "Mestarien liiga: Finaali-ilta",
-          meta: "Nyt suorana • Jalkapallo • 2160p HDR • Selostus usealla kielellä",
+          alt: "Footballeur sur le point de frapper le ballon sur une pelouse verte",
+          badge: "EN DIRECT",
+          badgeAlt: "MULTI-CAM",
+          eyebrow: "Sport en direct • 4K 60FPS",
+          title: "Ligue des champions : soirée de la finale",
+          meta: "En direct • Football • 2160p HDR • Commentaires multilingues",
+          status: "LIVE / 60FPS",
+        },
+      },
+      {
+        id: "live-tv",
+        label: "TV en direct",
+        screen: {
+          image: IMAGES.liveTv,
+          alt: "Personne lisant un journal en plein air",
+          badge: "EN DIRECT",
+          badgeAlt: "EPG 7 JOURS",
+          eyebrow: "TV en direct • Chaînes 24/7",
+          title: "Le journal du monde ce soir",
+          meta: "Info • Couverture en continu • 1080p / 4K • Replay",
+          status: "LIVE / 50FPS",
+        },
+      },
+    ],
+    vod: {
+      image: IMAGES.cinemaSeats,
+      alt: "Rangées de fauteuils de cinéma rouges",
+      label: "Vidéothèque VOD",
+      title: "60 000+ films",
+      sub: "Mise à jour quotidienne en 4K HDR",
+    },
+    sports: {
+      image: IMAGES.stadium,
+      alt: "Stade de football comble sous les projecteurs",
+      live: "EN DIRECT",
+      label: "Sport 4K",
+      fps: "60 FPS",
+      title: "Ligue des champions",
+      sub: "Flux du stade • Zéro latence",
+    },
+    categories: [
+      { label: "Cinéma", color: "var(--mk-pink)" },
+      { label: "Sport PPV", color: "var(--mk-indigo)" },
+      { label: "Info et jeunesse", color: "var(--mk-cyan)" },
+    ],
+    playLabel: (title) => `Lire ${title}`,
+    scrollLabel: "Faire défiler jusqu'à la section suivante",
+  },
+  nl: {
+    stream: "4K HEVC-stream • 28,4 Mbps",
+    tabsLabel: "Type content",
+    tabs: [
+      {
+        id: "movies",
+        label: "Films 4K",
+        screen: {
+          image: IMAGES.movies,
+          alt: "Stadslichten op aarde 's nachts gezien vanuit de ruimte",
+          badge: "4K-PREMIÈRE",
+          badgeAlt: "DOLBY ATMOS",
+          eyebrow: "On demand • Ultra HD-kaskraker",
+          title: "Cyber Horizon: Beyond the Orbit",
+          meta: "2026 • Sciencefiction / Thriller • 2160p HDR10+ • Meerdere audiosporen en ondertitels",
+          status: "LIVE / 60FPS",
+        },
+      },
+      {
+        id: "sports",
+        label: "Live sport",
+        screen: {
+          image: IMAGES.sports,
+          alt: "Voetballer die op het punt staat de bal te trappen op een groen veld",
+          badge: "LIVE",
+          badgeAlt: "MULTI-CAM",
+          eyebrow: "Live sport • 4K 60FPS",
+          title: "Champions League: finaleavond",
+          meta: "Nu live • Voetbal • 2160p HDR • Meertalig commentaar",
+          status: "LIVE / 60FPS",
+        },
+      },
+      {
+        id: "live-tv",
+        label: "Live tv",
+        screen: {
+          image: IMAGES.liveTv,
+          alt: "Persoon die buiten een krant leest",
+          badge: "LIVE",
+          badgeAlt: "7-DAAGSE EPG",
+          eyebrow: "Live tv • Zenders 24/7",
+          title: "Wereldnieuws vanavond",
+          meta: "Nieuws • Actuele verslaggeving • 1080p / 4K • Terugkijken",
+          status: "LIVE / 50FPS",
+        },
+      },
+    ],
+    vod: {
+      image: IMAGES.cinemaSeats,
+      alt: "Rijen rode bioscoopstoelen",
+      label: "VOD-bibliotheek",
+      title: "60.000+ films",
+      sub: "Dagelijks bijgewerkt in 4K HDR",
+    },
+    sports: {
+      image: IMAGES.stadium,
+      alt: "Volgepakt voetbalstadion onder de schijnwerpers",
+      live: "LIVE",
+      label: "Sport 4K",
+      fps: "60 FPS",
+      title: "Champions League",
+      sub: "Stadionfeed • Geen vertraging",
+    },
+    categories: [
+      { label: "Cinema", color: "var(--mk-pink)" },
+      { label: "Sport PPV", color: "var(--mk-indigo)" },
+      { label: "Nieuws en kids", color: "var(--mk-cyan)" },
+    ],
+    playLabel: (title) => `Speel ${title}`,
+    scrollLabel: "Scroll naar de volgende sectie",
+  },
+  de: {
+    stream: "4K-HEVC-Stream • 28,4 Mbit/s",
+    tabsLabel: "Inhaltstyp",
+    tabs: [
+      {
+        id: "movies",
+        label: "Filme 4K",
+        screen: {
+          image: IMAGES.movies,
+          alt: "Lichter der Städte auf der Erde, nachts aus dem Orbit gesehen",
+          badge: "4K-PREMIERE",
+          badgeAlt: "DOLBY ATMOS",
+          eyebrow: "On Demand • Ultra-HD-Blockbuster",
+          title: "Cyber Horizon: Beyond the Orbit",
+          meta: "2026 • Sci-Fi / Thriller • 2160p HDR10+ • Mehrsprachiger Ton & Untertitel",
+          status: "LIVE / 60FPS",
+        },
+      },
+      {
+        id: "sports",
+        label: "Live-Sport",
+        screen: {
+          image: IMAGES.sports,
+          alt: "Fußballspieler kurz vor dem Schuss auf grünem Rasen",
+          badge: "LIVE",
+          badgeAlt: "MULTI-CAM",
+          eyebrow: "Live-Sport • 4K 60FPS",
+          title: "Champions League: Finalabend",
+          meta: "Jetzt live • Fußball • 2160p HDR • Mehrsprachiger Kommentar",
           status: "LIVE / 60FPS",
         },
       },
@@ -147,39 +289,39 @@ export const DEVICE_MOCKUP_CONTENT: Record<Locale, MockupContent> = {
         label: "Live-TV",
         screen: {
           image: IMAGES.liveTv,
-          alt: "Henkilö lukemassa sanomalehteä ulkona",
-          badge: "SUORA",
-          badgeAlt: "7 PV EPG",
-          eyebrow: "Live-TV • Kanavat 24/7",
-          title: "Illan maailmanuutiset",
-          meta: "Uutiset • Ajankohtaislähetykset • 1080p / 4K • Catch-up ja uusinnat",
+          alt: "Person, die draußen Zeitung liest",
+          badge: "LIVE",
+          badgeAlt: "7-TAGE-EPG",
+          eyebrow: "Live-TV • Sender 24/7",
+          title: "Weltnachrichten heute Abend",
+          meta: "Nachrichten • Aktuelle Berichterstattung • 1080p / 4K • Catch-up & Wiederholung",
           status: "LIVE / 50FPS",
         },
       },
     ],
     vod: {
       image: IMAGES.cinemaSeats,
-      alt: "Rivit punaisia elokuvateatterin istuimia",
-      label: "VOD-kirjasto",
-      title: "Yli 60 000 elokuvaa",
-      sub: "Päivittyy joka päivä 4K HDR -laadussa",
+      alt: "Reihen roter Kinosessel",
+      label: "VOD-Bibliothek",
+      title: "60.000+ Filme",
+      sub: "Täglich aktualisiert in 4K HDR",
     },
     sports: {
       image: IMAGES.stadium,
-      alt: "Täysi jalkapallostadion valonheittimien alla",
-      live: "SUORA",
-      label: "Urheilu 4K",
+      alt: "Volles Fußballstadion unter Flutlicht",
+      live: "LIVE",
+      label: "Sport 4K",
       fps: "60 FPS",
-      title: "Mestarien liiga",
-      sub: "Stadionlähetys • Ei viivettä",
+      title: "Champions League",
+      sub: "Stadion-Feed • Ohne Verzögerung",
     },
     categories: [
-      { label: "Elokuvat", color: "var(--mk-pink)" },
-      { label: "Urheilu PPV", color: "var(--mk-indigo)" },
-      { label: "Uutiset ja lapset", color: "var(--mk-cyan)" },
+      { label: "Kino", color: "var(--mk-pink)" },
+      { label: "Sport-PPV", color: "var(--mk-indigo)" },
+      { label: "News & Kids", color: "var(--mk-cyan)" },
     ],
-    playLabel: (title) => `Toista: ${title}`,
-    scrollLabel: "Vieritä seuraavaan osioon",
+    playLabel: (title) => `Abspielen: ${title}`,
+    scrollLabel: "Zum nächsten Abschnitt scrollen",
   },
 };
 
@@ -313,7 +455,7 @@ export function DeviceMockup({ locale, content, className = "" }: Props) {
     >
       {/* Background: glows, vignette, grain */}
       <div aria-hidden className="pointer-events-none absolute -inset-x-6 -inset-y-10 -z-10 sm:-inset-x-12 sm:-inset-y-16">
-        <div className="absolute inset-0 rounded-[48px] bg-[radial-gradient(ellipse_at_center,var(--mk-base)_35%,transparent_72%)]" />
+        <div className="absolute inset-0 rounded-[48px] bg-[radial-gradient(ellipse_at_center,var(--mk-halo)_30%,transparent_72%)]" />
         <div className="absolute bottom-[4%] left-[2%] size-[55%] rounded-full bg-(--mk-pink) opacity-30 blur-[90px]" />
         <div className="absolute top-[2%] left-[25%] size-[50%] rounded-full bg-(--mk-purple) opacity-35 blur-[90px]" />
         <div className="absolute top-[30%] right-[0%] size-[45%] rounded-full bg-(--mk-blue) opacity-35 blur-[90px]" />
@@ -353,7 +495,7 @@ export function DeviceMockup({ locale, content, className = "" }: Props) {
                     onClick={() => setActive(i)}
                     className={`shrink-0 cursor-pointer rounded-full px-3 py-1.5 text-[0.7rem] font-semibold whitespace-nowrap transition-colors duration-200 max-sm:flex-1 ${
                       selected
-                        ? "bg-(image:--mk-gradient) text-white shadow-[0_4px_16px_-4px_rgb(225_29_116/0.6)]"
+                        ? "bg-(image:--mk-gradient) text-white shadow-[0_4px_16px_-4px_var(--mk-glow)]"
                         : "text-(--mk-text-muted) hover:text-white"
                     }`}
                   >
@@ -369,7 +511,7 @@ export function DeviceMockup({ locale, content, className = "" }: Props) {
         <div className="relative">
           <Float delay={0}>
             {/* TV frame */}
-            <div className="relative rounded-[20px] border border-(--mk-border) bg-[#05070d] p-1.5 shadow-[0_40px_80px_-24px_rgb(0_0_0/0.9),0_0_0_1px_rgb(0_0_0/0.6)] sm:p-2">
+            <div className="relative rounded-[20px] border border-(--mk-border) bg-(--mk-frame) p-1.5 shadow-(--mk-frame-shadow) sm:p-2">
               <div
                 id={panelId}
                 role="tabpanel"
@@ -386,12 +528,12 @@ export function DeviceMockup({ locale, content, className = "" }: Props) {
                   />
                 </div>
                 <div aria-hidden className="absolute inset-0 bg-linear-to-t from-black/85 via-black/40 to-transparent" />
-                <div aria-hidden className="absolute inset-0 rounded-[14px] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.06),inset_0_0_60px_rgb(0_0_0/0.5)]" />
+                <div aria-hidden className="absolute inset-0 rounded-[14px] shadow-(--mk-screen-inset)" />
 
                 {/* Badges */}
                 <div className="absolute top-3 left-3 flex flex-wrap gap-2 sm:top-9 sm:left-5">
-                  <span className={`${label} inline-flex items-center gap-1.5 rounded-full bg-(--mk-red) px-2.5 py-1 text-white shadow-[0_4px_14px_-2px_rgb(225_29_72/0.6)]`}>
-                    <Dot color="#fff" className="size-1.5! [&>span]:size-1.5!" />
+                  <span className={`${label} inline-flex items-center gap-1.5 rounded-full bg-(--mk-red) px-2.5 py-1 text-white shadow-[0_4px_14px_-2px_var(--mk-live-glow)]`}>
+                    <Dot color="var(--color-white)" className="size-1.5! [&>span]:size-1.5!" />
                     {screen.badge}
                   </span>
                   <span className={`${label} rounded-full border border-white/10 bg-black/45 px-2.5 py-1 text-white/90 backdrop-blur-md`}>
@@ -419,7 +561,7 @@ export function DeviceMockup({ locale, content, className = "" }: Props) {
                   <button
                     type="button"
                     aria-label={c.playLabel(screen.title)}
-                    className="grid size-12 shrink-0 cursor-pointer place-items-center rounded-full bg-[linear-gradient(135deg,var(--mk-pink),#2563eb)] shadow-[0_0_32px_-4px_rgb(225_29_116/0.7)] transition-transform duration-200 hover:scale-105 sm:size-14"
+                    className="grid size-12 shrink-0 cursor-pointer place-items-center rounded-full bg-(image:--mk-play) shadow-[0_0_32px_-4px_var(--mk-glow)] ring-1 ring-white/15 transition-transform duration-200 hover:scale-105 sm:size-14"
                   >
                     <svg aria-hidden viewBox="0 0 24 24" className="ml-0.5 size-5 fill-white sm:size-6">
                       <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.9-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" />
@@ -429,8 +571,8 @@ export function DeviceMockup({ locale, content, className = "" }: Props) {
               </div>
             </div>
             {/* Stand */}
-            <div aria-hidden className="mx-auto h-5 w-20 bg-linear-to-b from-[#1a1d2b] to-[#0d0f18] [clip-path:polygon(18%_0,82%_0,100%_100%,0_100%)]" />
-            <div aria-hidden className="mx-auto h-1.5 w-40 rounded-full bg-[#1a1d2b] shadow-[0_10px_24px_rgb(0_0_0/0.8)]" />
+            <div aria-hidden className="mx-auto h-5 w-20 bg-linear-to-b from-(--mk-stand-top) to-(--mk-stand-bottom) [clip-path:polygon(18%_0,82%_0,100%_100%,0_100%)]" />
+            <div aria-hidden className="mx-auto h-1.5 w-40 rounded-full bg-(--mk-stand-top) shadow-(--mk-stand-shadow)" />
           </Float>
 
           {/* VOD card — overlaps the top-right corner */}
