@@ -19,7 +19,7 @@ export function ScrollToTop({ label }: { label: string }) {
       aria-label={label}
       title={label}
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className={`fixed bottom-6 left-6 z-90 grid size-12 cursor-pointer place-items-center rounded-full border border-line-strong bg-panel/90 text-fg shadow-card backdrop-blur hover:border-primary transition duration-300 hover:-translate-y-0.5 max-md:bottom-4 max-md:left-4 max-md:size-11 ${
+      className={`fixed bottom-6 left-6 z-90 grid size-12 cursor-pointer place-items-center rounded-full border border-line-strong bg-panel/95 text-heading shadow-card backdrop-blur transition duration-300 hover:border-primary hover:bg-primary hover:text-on-primary hover:-translate-y-0.5 max-md:bottom-4 max-md:left-4 max-md:size-11 ${
         visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
       }`}
     >
