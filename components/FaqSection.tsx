@@ -1,16 +1,16 @@
 import { getI18n } from "@/lib/locale";
 import type { FaqPage } from "@/lib/sanity/types";
-import { emptyNote, section, sectionHeadCenter, sectionLabel, sectionTitle } from "@/lib/ui";
+import { emptyNote, section, sectionHeadCenter, sectionLabel, sectionTitle, surfaces, type Surface } from "@/lib/ui";
 import { FaqAccordion } from "./FaqAccordion";
 
-export async function FaqSection({ faq, showHeader = true }: { faq: FaqPage; showHeader?: boolean }) {
+export async function FaqSection({ faq, showHeader = true, surface = "tint" }: { faq: FaqPage; showHeader?: boolean; surface?: Surface }) {
   const { ui, tr } = await getI18n();
   const items = (faq?.questions ?? [])
     .map((q) => ({ question: tr(q.question), answer: tr(q.answer) }))
     .filter((q) => q.question);
 
   return (
-    <section id="faq" className={`${section} relative`}>
+    <section id="faq" className={`${section} ${surfaces[surface]} relative`}>
       <div className="mx-auto max-w-[800px]">
         {showHeader ? (
           <div className={sectionHeadCenter}>
