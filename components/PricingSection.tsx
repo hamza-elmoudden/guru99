@@ -3,8 +3,7 @@ import { getI18n } from "@/lib/locale";
 import { hasImage, urlFor } from "@/lib/sanity/image";
 import type { Plan, PlanSection } from "@/lib/sanity/types";
 import { formatPrice } from "@/lib/site";
-import { emptyNote, section as sectionPadding, sectionHeadCenter, sectionLabel, sectionSubCenter, sectionTitle } from "@/lib/ui";
-import { SnowflakeBackground } from "./SnowflakeBackground";
+import { emptyNote, section as sectionPadding, sectionHeadCenter, sectionLabel, sectionSubCenter, sectionTitle, surfaces, type Surface } from "@/lib/ui";
 import { PlanSlider } from "./PlanSlider";
 import { PlanCard, type PlanCardData } from "./PlanCard";
 
@@ -13,8 +12,7 @@ type Props = {
   section: PlanSection;
   /** Inner pages render their own <h1>, so the section header can be hidden. */
   showHeader?: boolean;
-  /** Show the animated snowflake background (home and about pages). */
-  leaves?: boolean;
+  surface?: Surface;
 };
 
 export function toPlanCard(plan: Plan, locale: Locale, featuredId?: string): PlanCardData {
@@ -48,7 +46,7 @@ export function bestSellerId(plans: Plan[]) {
   return top?._id;
 }
 
-export async function PricingSection({ plans, section, showHeader = true, leaves = false }: Props) {
+export async function PricingSection({ plans, section, showHeader = true, surface = "main" }: Props) {
   const { locale, ui, tr } = await getI18n();
   const featuredId = bestSellerId(plans);
   const labels = {
@@ -62,10 +60,10 @@ export async function PricingSection({ plans, section, showHeader = true, leaves
   };
 
   return (
-    <section id="plans" className={`${sectionPadding} relative isolate scroll-mt-20 overflow-hidden bg-bg`}>
+    <section id="plans" className={`${sectionPadding} ${surfaces[surface]} relative isolate scroll-mt-20 overflow-hidden`}>
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute top-[35%] left-1/2 h-[45%] w-[min(900px,90%)] -translate-x-1/2 rounded-[50%] bg-primary/15 blur-[140px]" />
-        {leaves && <SnowflakeBackground />}
+        <div className="glow-indigo absolute top-[20%] left-1/2 h-[70%] w-[min(1000px,120%)] -translate-x-1/2" />
+        <div className="glow-violet absolute top-[40%] left-[60%] h-[50%] w-[min(700px,90%)] -translate-x-1/2 opacity-70" />
       </div>
       {showHeader ? (
         <div className={sectionHeadCenter}>
@@ -80,7 +78,7 @@ export async function PricingSection({ plans, section, showHeader = true, leaves
       {plans.length ? (
         <PlanSlider prev={ui.plans.prev} next={ui.plans.next}>
           {plans.map((plan) => (
-            <div key={plan._id} className="w-[360px] shrink-0 snap-center max-md:w-full max-md:max-w-none">
+            <div key={plan._id} className={`w-[360px] shrink-0 snap-center max-md:w-full max-md:max-w-none ${plan._id === featuredId ? "z-10 md:scale-[1.06]" : ""}`}>
               <PlanCard plan={toPlanCard(plan, locale, featuredId)} labels={labels} />
             </div>
           ))}
