@@ -48,7 +48,7 @@ export const PHONE_COUNTRIES = [
   { iso: "GB", flag: "🇬🇧", dial: "+44" },
 ] as const;
 
-export const DEFAULT_PHONE_COUNTRY = "FI";
+export const DEFAULT_PHONE_COUNTRY = "BE";
 
 /**
  * Builds the stored number from the selected country and the typed number.
