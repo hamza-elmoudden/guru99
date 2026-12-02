@@ -1,0 +1,62 @@
+/** Inline SVG flags (3:2 viewBox, Switzerland centred on its square) for the testimonials section. */
+export type FlagCode = "FR" | "GB" | "BE" | "ES" | "NL" | "DE" | "CH";
+
+function Vertical({ colors }: { colors: [string, string, string] }) {
+  return (
+    <>
+      {colors.map((c, i) => (
+        <rect key={i} x={i * 20} width="20" height="40" fill={c} />
+      ))}
+    </>
+  );
+}
+
+function Horizontal({ colors }: { colors: [string, string, string] }) {
+  return (
+    <>
+      {colors.map((c, i) => (
+        <rect key={i} y={(i * 40) / 3} width="60" height={40 / 3 + 0.1} fill={c} />
+      ))}
+    </>
+  );
+}
+
+const FLAGS: Record<FlagCode, React.ReactNode> = {
+  FR: <Vertical colors={["#002654", "#fff", "#ce1126"]} />,
+  BE: <Vertical colors={["#000", "#fdda24", "#ef3340"]} />,
+  NL: <Horizontal colors={["#ae1c28", "#fff", "#21468b"]} />,
+  DE: <Horizontal colors={["#000", "#dd0000", "#ffce00"]} />,
+  ES: (
+    <>
+      <rect width="60" height="40" fill="#aa151b" />
+      <rect y="10" width="60" height="20" fill="#f1bf00" />
+    </>
+  ),
+  CH: (
+    <>
+      <rect width="60" height="40" fill="#da291c" />
+      <rect x="26.5" y="8" width="7" height="24" fill="#fff" />
+      <rect x="18" y="16.5" width="24" height="7" fill="#fff" />
+    </>
+  ),
+  GB: (
+    <>
+      <clipPath id="flag-gb-clip">
+        <path d="M30 20h30v20zv20H0zH0V0zV0h30z" />
+      </clipPath>
+      <rect width="60" height="40" fill="#012169" />
+      <path d="M0 0l60 40m0-40L0 40" stroke="#fff" strokeWidth="8" />
+      <path d="M0 0l60 40m0-40L0 40" stroke="#c8102e" strokeWidth="4" clipPath="url(#flag-gb-clip)" />
+      <path d="M30 0v40M0 20h60" stroke="#fff" strokeWidth="12" />
+      <path d="M30 0v40M0 20h60" stroke="#c8102e" strokeWidth="7" />
+    </>
+  ),
+};
+
+export function CountryFlag({ code, className }: { code: FlagCode; className?: string }) {
+  return (
+    <svg viewBox="0 0 60 40" className={className} aria-hidden preserveAspectRatio="xMidYMid slice">
+      {FLAGS[code]}
+    </svg>
+  );
+}
