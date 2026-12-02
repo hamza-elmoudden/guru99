@@ -1,3 +1,5 @@
+import { LOCALES } from "../i18n";
+
 // GROQ queries, based on schema_query/sanity-queries.txt.
 // Change from the source file: slugs are projected to plain strings ("slug": slug.current).
 
@@ -76,6 +78,7 @@ export const POST_BY_SLUG_QUERY = `${PUBLISHED_POSTS}[slug.current == $slug][0] 
 // Translations are per field, so a document "exists" in a language when its
 // title and main text are filled in that language (see lib/routes.ts).
 const HAS = (field: string, l: string) => `(length(title.${l}) > 0 && length(${field}.${l}) > 0) == true`;
+const AVAILABILITY = (field: string) => LOCALES.map((l) => `"${l}": ${HAS(field, l)}`).join(", ");
 const INDEXING = `"noIndex": seo.noIndex == true, "canonicalUrl": seo.canonicalUrl`;
 
 export const ROUTE_INDEX_QUERY = `{
@@ -84,10 +87,10 @@ export const ROUTE_INDEX_QUERY = `{
   },
   "plans": *[_type == "plan" && defined(slug.current)] | order(price asc) {
     "slug": slug.current, _updatedAt, title, price, currency,
-    "fi": ${HAS("description", "fi")}, "en": ${HAS("description", "en")}, ${INDEXING}
+    ${AVAILABILITY("description")}, ${INDEXING}
   },
   "posts": ${PUBLISHED_POSTS} | order(publishedAt desc) {
     "slug": slug.current, _updatedAt, publishedAt, title,
-    "fi": ${HAS("body", "fi")}, "en": ${HAS("body", "en")}, ${INDEXING}
+    ${AVAILABILITY("body")}, ${INDEXING}
   }
 }`;
