@@ -40,7 +40,7 @@ export default async function PolicyPage() {
         <div className="mx-auto grid max-w-[820px] gap-6">
           {ui.policy.sections.map(([title, text]) => (
             <article key={title} className={`${card} ${cardPad}`}>
-              <h2 className="mb-3 text-[1.15rem] font-semibold tracking-[-0.015em] text-white">{title}</h2>
+              <h2 className="mb-3 text-[1.15rem] font-semibold tracking-[-0.015em] text-heading">{title}</h2>
               <p className={proseText}>{text}</p>
             </article>
           ))}
