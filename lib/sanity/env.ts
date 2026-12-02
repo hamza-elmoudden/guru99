@@ -12,5 +12,5 @@ export const apiVersion =
   process.env.NEXT_PUBLIC_SANITY_API_VERSION || "2025-02-19";
 
 export const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
+  process.env.NEXT_PUBLIC_SITE_URL || "https://guru99tv.vercel.app"
 ).replace(/\/$/, "");
