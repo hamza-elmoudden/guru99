@@ -1,66 +1,171 @@
 @import "tailwindcss";
 
 /*
- * Design system — Linear-inspired dark UI with a custom brand palette.
+ * Design system — one dark theme ("Linear / Netflix"): near-black navy canvas, a single indigo→violet
+ * accent, amber reserved for the "Best Value" badge, stars and key prices, emerald for check marks.
+ * To change the accent colour edit --accent-from / --accent-to / --accent-text / --btn-from / --btn-to below.
  *
- * Palette
- *   Generic gradient  (--gradient-primary):   hero, page headers, rare decorative moments.
- *   Matching gradient (--gradient-secondary): primary buttons, featured cards, small highlights.
- *   Spot colours: primary #4d63b6 (accent), surface #eceeff (light surface / text),
- *                 highlight #d0a616 (badges, notices, important details).
+ * Layers (every colour on the site comes from here — components never hold a hex value)
+ *   1. Brand variables (:root)   — --bg-*, --text-*, --btn-*, --border-*, --icon-*, --gradient-*.
+ *   2. Semantic roles (@theme)   — Tailwind colours (bg / panel / fg / heading / muted / line / primary /
+ *                                  secondary / accent …) mapped onto layer 1. Components only use these.
+ *   3. Surfaces                  — .surface-* classes only alternate the canvas between --bg-main and
+ *                                  --bg-secondary; there are no coloured blocks. Sections are separated by
+ *                                  soft radial glows (bg-glow-*), never by hard colour changes.
+ *
+ * Contrast (WCAG AA, 4.5:1 for text):
+ *   #F1F5F9 heading on #0B1020 → 16:1     #CBD5E1 body → 12:1      #94A3B8 muted → 7:1 (6.2:1 on #151C2F)
+ *   #8AA8FF accent text on #151C2F → 7:1  #FFB84D amber on #151C2F → 9:1    #34D399 emerald → 8:1
+ *   White label on the button gradient (#3F6BF0 → #6D4AF0) → 4.6:1 / 5.4:1. The brighter spec gradient
+ *   (#4F7CFF → #7C5CFF) is only 3.9:1 under white text, so it is used for borders, glows and large type.
  */
 :root {
   --nav-h: 64px;
   color-scheme: dark;
 
-  --gradient-primary: linear-gradient(120deg, #003580, #863d8c, #d14e80, #ff7b69, #ffb85a, #f9f871);
-  --gradient-secondary: linear-gradient(120deg, #4d459a, #8056b1, #b267c4, #e478d5, #ff8ce2);
-  /* Text-safe slice of both palettes: every stop stays legible on the dark background. */
-  --gradient-text: linear-gradient(100deg, #b267c4, #e478d5, #ff7b69, #ffb85a);
-  /* Headline text: bright top fading into the light surface colour. */
-  --gradient-heading: linear-gradient(180deg, #ffffff 25%, rgb(236 238 255 / 0.66) 100%);
+  /* Backgrounds */
+  --bg-main: #0b1020;
+  --bg-secondary: #111827; /* alternate sections */
+  --bg-tint: #0b1020;
+  --bg-dark: #0b1020; /* hero, page headers, footer */
+  --bg-dark-alt: #111827;
+  --bg-card: #151c2f;
 
-  --shadow-card: 0 1px 0 0 rgb(255 255 255 / 0.04) inset, 0 8px 24px -12px rgb(0 0 0 / 0.6);
-  --shadow-card-hover: 0 1px 0 0 rgb(255 255 255 / 0.06) inset, 0 24px 48px -16px rgb(0 0 0 / 0.7),
-    0 0 0 1px rgb(77 99 182 / 0.35);
+  /* Accent (single strong colour) */
+  --accent-from: #4f7cff;
+  --accent-to: #7c5cff;
+  --accent-text: #8aa8ff; /* accent used as text / icons on dark */
+  --btn-from: #3f6bf0; /* filled-button gradient, AA under a white label */
+  --btn-to: #6d4af0;
+
+  /* Typography */
+  --text-heading: #f1f5f9;
+  --text-heading-secondary: #cbd5e1;
+  --text-body: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-muted-ink: #94a3b8;
+  --text-on-dark: #f1f5f9;
+  --text-on-dark-muted: #94a3b8;
+
+  /* Buttons */
+  --btn-primary-bg: #4f7cff;
+  --btn-primary-text: #ffffff;
+  --btn-secondary-border: rgba(255, 255, 255, 0.16);
+  --btn-hover: #3f6bf0;
+  --btn-accent-text: #ffffff;
+
+  /* Borders */
+  --border-primary: rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-strong: rgba(138, 168, 255, 0.55);
+
+  /* Icons & accents */
+  --icon-primary: var(--accent-text);
+  --icon-accent: #ffb84d; /* amber: Best Value badge, stars, key prices only */
+  --icon-accent-ink: #ffb84d;
+  --success: #34d399; /* check marks */
+  --highlight: #a9b8ff;
+  --badge-bg: rgba(79, 124, 255, 0.12);
+  --badge-text: #b4c4ff;
+  --danger: #fb7185;
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, var(--accent-from) 0%, var(--accent-to) 100%);
+  --gradient-secondary: var(--gradient-primary);
+  --gradient-dark: linear-gradient(135deg, var(--btn-from) 0%, var(--btn-to) 100%);
+  --gradient-text: linear-gradient(100deg, #7fa0ff 0%, #a98bff 100%);
+  --gradient-heading: linear-gradient(180deg, #ffffff 30%, #cbd5e1 100%);
+  /* Hero: dark overlay over the photo — keeps copy AA and fades into the page canvas. */
+  --hero-scrim: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--bg-main) 78%, transparent) 0%,
+    color-mix(in srgb, var(--bg-main) 86%, transparent) 60%,
+    var(--bg-main) 100%
+  );
+  --hero-scrim-center: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--bg-main) 84%, transparent) 0%,
+    var(--bg-main) 100%
+  );
+
+  /* Shadows */
+  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 12px 32px -16px rgb(0 0 0 / 0.6);
+  --shadow-card-hover: 0 1px 0 rgb(255 255 255 / 0.06) inset, 0 24px 48px -20px rgb(0 0 0 / 0.7),
+    0 0 0 1px color-mix(in srgb, var(--accent-from) 45%, transparent),
+    0 0 36px -8px color-mix(in srgb, var(--accent-from) 35%, transparent);
+  --shadow-float: 0 24px 48px -16px rgb(0 0 0 / 0.6);
+  --shadow-media: 0 30px 60px -24px rgb(0 0 0 / 0.7);
+  --shadow-nav: 0 8px 24px -18px rgb(0 0 0 / 0.8);
+  --shadow-featured: 0 28px 64px -26px color-mix(in srgb, var(--accent-from) 55%, transparent);
+  --shadow-featured-hover: 0 32px 72px -22px color-mix(in srgb, var(--accent-to) 65%, transparent);
+  --shadow-btn: 0 8px 20px -10px rgb(0 0 0 / 0.6);
+  --shadow-btn-hover: 0 12px 28px -10px color-mix(in srgb, var(--accent-from) 55%, transparent);
+  --shadow-btn-gradient: inset 0 1px 0 rgb(255 255 255 / 0.18),
+    0 10px 28px -10px color-mix(in srgb, var(--accent-from) 65%, transparent);
+  --shadow-btn-gradient-hover: inset 0 1px 0 rgb(255 255 255 / 0.25),
+    0 14px 36px -10px color-mix(in srgb, var(--accent-to) 75%, transparent);
+  --shadow-btn-accent: var(--shadow-btn-gradient);
+  --shadow-btn-accent-hover: var(--shadow-btn-gradient-hover);
+  --shadow-badge: 0 4px 14px -4px color-mix(in srgb, var(--icon-accent) 55%, transparent);
+  --shadow-logo: 0 0 0 1px rgb(255 255 255 / 0.1), 0 4px 14px -4px color-mix(in srgb, var(--accent-from) 60%, transparent);
+  --shadow-poster: 0 0 0 1px rgb(255 255 255 / 0.1), 0 16px 32px -12px rgb(0 0 0 / 0.7);
+  --shadow-poster-hover: 0 0 0 2px color-mix(in srgb, var(--accent-from) 80%, transparent),
+    0 24px 48px -12px color-mix(in srgb, var(--accent-from) 45%, transparent);
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
-  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
 }
 
-@theme {
-  /* Spot palette */
-  --color-primary: #4d63b6;
-  --color-primary-soft: #8e9ff0; /* tint of primary that passes AA as text on dark surfaces */
-  --color-surface: #eceeff;
-  --color-highlight: #d0a616;
+/*
+ * 2. Semantic roles (default = light cream surface). Static so .surface-* and inline styles can
+ * reference them. Tailwind's default palette is removed: only these colours exist as utilities.
+ */
+@theme static {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-transparent: transparent;
+  --color-current: currentColor;
 
-  /* Generic gradient stops */
-  --color-brand-navy: #003580;
-  --color-brand-plum: #863d8c;
-  --color-brand-rose: #d14e80;
-  --color-brand-coral: #ff7b69;
-  --color-brand-amber: #ffb85a;
-  --color-brand-lemon: #f9f871;
+  /* Backgrounds */
+  --color-bg: var(--bg-main); /* section canvas */
+  --color-panel: var(--bg-card); /* cards, inputs, menus */
+  --color-elevated: color-mix(in srgb, #ffffff 4%, var(--bg-card)); /* hover / wells */
+  --color-scrim: var(--bg-dark); /* overlays on imagery & gradients */
 
-  /* Matching gradient stops */
-  --color-accent-indigo: #4d459a;
-  --color-accent-violet: #8056b1;
-  --color-accent-orchid: #b267c4;
-  --color-accent-pink: #e478d5;
-  --color-accent-blush: #ff8ce2;
+  /* Text */
+  --color-fg: var(--text-body);
+  --color-heading: var(--text-heading);
+  --color-subheading: var(--text-heading-secondary);
+  --color-muted: var(--text-muted-ink);
+  --color-subtle: var(--text-muted-ink);
 
-  /* Neutrals (dark UI) */
-  --color-bg: #08091a;
-  --color-panel: #0e1024; /* cards */
-  --color-elevated: #151834; /* hover / raised */
-  --color-fg: #eceeff;
-  --color-muted: #9ca1c4;
-  --color-subtle: #6d7299;
-  --color-line: rgb(236 238 255 / 0.08);
-  --color-line-strong: rgb(236 238 255 / 0.16);
-  --color-danger: #ff7b69;
+  /* Borders */
+  --color-line: var(--border-subtle); /* dividers */
+  --color-line-strong: var(--border-primary); /* cards, inputs, outlined controls */
+  --color-line-bold: var(--border-strong); /* hover, focus, active */
+  --color-success: var(--success); /* check marks */
+
+  /* Actions */
+  --color-primary: var(--btn-primary-bg);
+  --color-primary-hover: var(--btn-hover);
+  --color-on-primary: var(--btn-primary-text);
+  --color-outline: var(--btn-secondary-border);
+
+  /* Icons & accents */
+  --color-secondary: var(--icon-primary); /* icons, links, eyebrow text */
+  --color-accent: var(--icon-accent); /* gold dots, stars (decorative) */
+  --color-accent-ink: var(--icon-accent-ink); /* gold as text */
+  --color-highlight: var(--highlight); /* mint fills & glows */
+  --color-glow: var(--accent-from); /* indigo glows */
+  --color-warm: var(--accent-to); /* violet glows (second accent stop) */
+  --color-badge-bg: var(--badge-bg);
+  --color-badge-fg: var(--badge-text);
+  --color-danger: var(--danger);
 
   --animate-pulse-dot: pulse-dot 2s infinite;
   --animate-scroll-ltr: scroll-ltr 40s linear infinite;
@@ -122,23 +227,53 @@
   }
 }
 
+/*
+ * 3. Surfaces: the same role names, re-pointed. Put the class on a section together with `bg-bg`.
+ * (Plain classes in the components layer, so `text-*` utilities still override `color`.)
+ */
+@layer components {
+  /* Alternate canvas only: cards stay --bg-card on both, so every role keeps its contrast. */
+  .surface-warm,
+  .surface-dark-alt {
+    --color-bg: var(--bg-secondary);
+  }
+  .surface-tint {
+    --color-bg: var(--bg-main);
+  }
+  .surface-dark {
+    --color-bg: var(--bg-main);
+  }
+}
+
 /* ---------- Device mockup (components/DeviceMockup.tsx) ---------- */
 
 @layer components {
+  /* The device stays dark (it's a screen); its accents come from the palettes. */
   .device-mockup {
-    --mk-base: #0b0f1a;
-    --mk-pink: #e11d74;
-    --mk-purple: #6d28d9;
-    --mk-blue: #1e40af;
-    --mk-red: #e11d48;
-    --mk-cyan: #38bdf8;
-    --mk-green: #22c55e;
-    --mk-indigo: #6366f1;
-    --mk-glass: rgb(20 22 35 / 0.75);
-    --mk-border: rgb(255 255 255 / 0.08);
-    --mk-text-muted: #9ca3af;
-    --mk-gradient: linear-gradient(90deg, #e11d74, #6d28d9, #2563eb);
-    --mk-shadow: 0 24px 60px -18px rgb(0 0 0 / 0.75), 0 0 0 1px rgb(255 255 255 / 0.02) inset;
+    --mk-base: color-mix(in srgb, var(--bg-dark) 42%, #000);
+    --mk-frame: color-mix(in srgb, var(--bg-dark) 28%, #000);
+    --mk-stand-top: color-mix(in srgb, var(--bg-dark) 78%, #000);
+    --mk-stand-bottom: color-mix(in srgb, var(--bg-dark) 48%, #000);
+    --mk-halo: color-mix(in srgb, var(--accent-from) 40%, transparent);
+    --mk-pink: #ffb84d;
+    --mk-purple: #7c5cff;
+    --mk-blue: #4f7cff;
+    --mk-red: #c2402c; /* LIVE badges stay red: a universal signal */
+    --mk-cyan: #8aa8ff;
+    --mk-green: #34d399;
+    --mk-indigo: #a98bff;
+    --mk-glass: color-mix(in srgb, color-mix(in srgb, var(--bg-dark) 55%, #000) 86%, transparent);
+    --mk-border: color-mix(in srgb, var(--text-on-dark) 12%, transparent);
+    --mk-text-muted: var(--text-on-dark-muted);
+    --mk-gradient: linear-gradient(90deg, var(--accent-from), var(--accent-to));
+    --mk-play: linear-gradient(135deg, var(--accent-from), var(--accent-to));
+    --mk-glow: color-mix(in srgb, var(--accent-from) 60%, transparent);
+    --mk-live-glow: color-mix(in srgb, var(--mk-red) 55%, transparent);
+    --mk-shadow: 0 24px 60px -18px color-mix(in srgb, var(--bg-dark) 55%, #000 45%), 0 0 0 1px rgb(255 255 255 / 0.03) inset;
+    --mk-frame-shadow: 0 40px 80px -24px color-mix(in srgb, var(--mk-base) 70%, transparent),
+      0 0 0 1px color-mix(in srgb, var(--mk-base) 50%, transparent);
+    --mk-stand-shadow: 0 10px 24px color-mix(in srgb, var(--mk-base) 45%, transparent);
+    --mk-screen-inset: inset 0 0 0 1px rgb(255 255 255 / 0.06), inset 0 0 60px rgb(0 0 0 / 0.5);
   }
 }
 
@@ -147,18 +282,20 @@
 @layer components {
   /* Each card sets --accent inline; every hover colour derives from it. */
   .feature-card {
-    --accent: #8e9ff0;
+    --accent: var(--color-secondary);
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    border: 1px solid rgb(255 255 255 / 0.06);
-    border-radius: 20px;
-    background: #151826;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 16px;
+    background: var(--color-panel);
+    box-shadow: var(--shadow-card);
     padding: 32px;
     transition:
-      transform 300ms ease,
-      border-color 300ms ease,
-      box-shadow 300ms ease;
+      transform 200ms var(--ease-out-soft),
+      border-color 200ms ease,
+      background-color 200ms ease,
+      box-shadow 200ms ease;
   }
   /* Mouse-following spotlight; --x/--y are set by FeatureGrid on pointermove. */
   .feature-card::before {
@@ -168,20 +305,32 @@
     z-index: -1;
     background: radial-gradient(
       360px circle at var(--x, 50%) var(--y, 0%),
-      color-mix(in srgb, var(--accent) 12%, transparent),
+      color-mix(in srgb, var(--accent) 14%, transparent),
       transparent 70%
     );
     opacity: 0;
     transition: opacity 300ms ease;
   }
-  .feature-card:hover {
-    transform: translateY(-6px);
-    border-color: color-mix(in srgb, var(--accent) 40%, transparent);
-    box-shadow:
-      0 20px 48px -20px color-mix(in srgb, var(--accent) 45%, transparent),
-      0 0 32px -8px color-mix(in srgb, var(--accent) 18%, transparent);
+  /* Thin generic-gradient accent along the top edge, revealed on hover. */
+  .feature-card::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: var(--gradient-primary);
+    opacity: 0;
+    transition: opacity 300ms ease;
   }
-  .feature-card:hover::before {
+  .feature-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-line-bold);
+    background-color: var(--color-elevated);
+    box-shadow:
+      0 24px 48px -22px rgb(0 0 0 / 0.7),
+      0 0 32px -8px color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+  .feature-card:hover::before,
+  .feature-card:hover::after {
     opacity: 1;
   }
 
@@ -192,9 +341,9 @@
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    border: 1px solid rgb(255 255 255 / 0.08);
+    border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
     border-radius: 14px;
-    background: rgb(255 255 255 / 0.03);
+    background: color-mix(in srgb, var(--accent) 7%, var(--color-panel));
     color: var(--accent);
     transition:
       background-color 300ms ease,
@@ -204,8 +353,8 @@
     transition: transform 300ms ease;
   }
   .feature-card:hover .feature-icon {
-    background: color-mix(in srgb, var(--accent) 10%, transparent);
-    border-color: color-mix(in srgb, var(--accent) 25%, transparent);
+    background: color-mix(in srgb, var(--accent) 13%, var(--color-panel));
+    border-color: color-mix(in srgb, var(--accent) 40%, transparent);
   }
   .feature-card:hover .feature-icon svg {
     transform: scale(1.1);
@@ -226,6 +375,7 @@
   @media (prefers-reduced-motion: reduce) {
     .feature-card,
     .feature-card::before,
+    .feature-card::after,
     .feature-icon,
     .feature-icon svg {
       transition: none;
@@ -244,7 +394,8 @@
   }
 }
 
-/* ---------- Gradient utilities ---------- */
+
+/* ---------- Gradient & shadow utilities ---------- */
 
 @utility bg-gradient-primary {
   background-image: var(--gradient-primary);
@@ -252,20 +403,50 @@
 @utility bg-gradient-secondary {
   background-image: var(--gradient-secondary);
 }
+@utility bg-gradient-dark {
+  background-image: var(--gradient-dark);
+}
+/*
+ * Section canvases: soft layered gradients (a linear wash + two radial glows) instead of a flat
+ * fill. They stay within a few % of each surface colour, so every text role keeps its AA ratio.
+ * Paired with `bg-bg` (the flat colour stays underneath as a fallback) via `surfaces` in lib/ui.ts.
+ */
+@utility bg-section-main {
+  background-image:
+    radial-gradient(ellipse 60% 45% at 50% 0%, color-mix(in srgb, var(--accent-from) 8%, transparent), transparent 70%);
+}
+@utility bg-section-warm {
+  background-image:
+    radial-gradient(ellipse 55% 40% at 100% 0%, color-mix(in srgb, var(--accent-to) 9%, transparent), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 0% 100%, color-mix(in srgb, var(--accent-from) 7%, transparent), transparent 70%);
+}
+@utility bg-section-tint {
+  background-image:
+    radial-gradient(ellipse 60% 45% at 50% 100%, color-mix(in srgb, var(--accent-to) 8%, transparent), transparent 70%);
+}
+@utility bg-section-dark {
+  background-image:
+    radial-gradient(ellipse 55% 50% at 50% 0%, color-mix(in srgb, var(--accent-to) 10%, transparent), transparent 70%);
+}
+/*
+ * Glows: blurred-look radial gradients drawn as plain gradients (no filter: blur), so they are
+ * cheap on mobile GPUs. Position/size them with utility classes on an absolutely placed div.
+ */
+@utility glow-indigo {
+  background-image: radial-gradient(closest-side, color-mix(in srgb, var(--accent-from) 38%, transparent), transparent);
+}
+@utility glow-violet {
+  background-image: radial-gradient(closest-side, color-mix(in srgb, var(--accent-to) 34%, transparent), transparent);
+}
+/* Hero scrims (see --hero-scrim): sit between --gradient-primary and the copy. */
+@utility bg-hero-scrim {
+  background-image: var(--hero-scrim);
+}
+@utility bg-hero-scrim-center {
+  background-image: var(--hero-scrim-center);
+}
 
 /* Gradient text */
-@utility text-gradient-primary {
-  background-image: var(--gradient-primary);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-@utility text-gradient-secondary {
-  background-image: var(--gradient-secondary);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
 @utility text-gradient-accent {
   background-image: var(--gradient-text);
   -webkit-background-clip: text;
@@ -280,20 +461,35 @@
 }
 
 /*
- * Button fill: the matching gradient stretched to 200% so the label sits on its
- * darker half (white text stays AA); hover slides it toward the lighter stops.
+ * Gradient buttons. Both are stretched to 200% so hover slides the fill a little;
+ * the label colour stays AA on every visible stop.
+ *   btn-gradient — --gradient-dark, cream label (selected / featured actions).
+ *   btn-accent   — light half of --gradient-secondary, deep-green label (hero & CTA on dark).
  */
 @utility btn-gradient {
-  background-image: var(--gradient-secondary);
+  background-image: var(--gradient-dark);
   background-size: 200% 100%;
   background-position: 0% 50%;
+  color: var(--btn-primary-text);
   transition-property: background-position, transform, box-shadow, opacity;
+  transition-duration: 300ms;
   &:hover {
-    background-position: 35% 50%;
+    background-position: 60% 50%;
+  }
+}
+@utility btn-accent {
+  background-image: var(--gradient-dark);
+  background-size: 200% 100%;
+  background-position: 0% 50%;
+  color: var(--btn-accent-text);
+  transition-property: background-position, transform, box-shadow, opacity;
+  transition-duration: 300ms;
+  &:hover {
+    background-position: 60% 50%;
   }
 }
 
-/* 1px gradient border around a dark card (featured plan, highlighted panels). */
+/* 1px accent-gradient border around a card (featured plan / post). */
 @utility border-gradient-secondary {
   border: 1px solid transparent;
   background:
@@ -301,20 +497,72 @@
     var(--gradient-secondary) border-box;
 }
 
-/* Faint engineering grid, faded out by a radial mask. */
+/* Faint engineering grid in the current text colour, faded out by a radial mask. */
 @utility bg-grid {
   background-image:
-    linear-gradient(to right, rgb(236 238 255 / 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(236 238 255 / 0.045) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in srgb, var(--color-fg) 4%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-fg) 4%, transparent) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 100%);
 }
+/* Faint dot grid in the heading colour, faded towards the edges. */
+@utility bg-dots {
+  background-image: radial-gradient(color-mix(in srgb, var(--color-heading) 9%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse at center, #000 40%, transparent 80%);
+}
 
+/* Shadows — one utility per token in :root (dark surfaces re-point the card ones). */
 @utility shadow-card {
   box-shadow: var(--shadow-card);
 }
 @utility shadow-card-hover {
   box-shadow: var(--shadow-card-hover);
+}
+@utility shadow-float {
+  box-shadow: var(--shadow-float);
+}
+@utility shadow-media {
+  box-shadow: var(--shadow-media);
+}
+@utility shadow-nav {
+  box-shadow: var(--shadow-nav);
+}
+@utility shadow-featured {
+  box-shadow: var(--shadow-featured);
+}
+@utility shadow-featured-hover {
+  box-shadow: var(--shadow-featured-hover);
+}
+@utility shadow-btn {
+  box-shadow: var(--shadow-btn);
+}
+@utility shadow-btn-hover {
+  box-shadow: var(--shadow-btn-hover);
+}
+@utility shadow-btn-gradient {
+  box-shadow: var(--shadow-btn-gradient);
+}
+@utility shadow-btn-gradient-hover {
+  box-shadow: var(--shadow-btn-gradient-hover);
+}
+@utility shadow-btn-accent {
+  box-shadow: var(--shadow-btn-accent);
+}
+@utility shadow-btn-accent-hover {
+  box-shadow: var(--shadow-btn-accent-hover);
+}
+@utility shadow-badge {
+  box-shadow: var(--shadow-badge);
+}
+@utility shadow-logo {
+  box-shadow: var(--shadow-logo);
+}
+@utility shadow-poster {
+  box-shadow: var(--shadow-poster);
+}
+@utility shadow-poster-hover {
+  box-shadow: var(--shadow-poster-hover);
 }
 
 /* ---------- Base ---------- */
@@ -327,14 +575,28 @@
     text-rendering: optimizeLegibility;
   }
   body {
-    font-feature-settings: "cv11", "ss01", "ss03";
+    line-height: 1.6;
   }
   ::selection {
-    background: rgb(77 99 182 / 0.45);
-    color: #fff;
+    background: var(--accent-from);
+    color: #ffffff;
   }
   :focus-visible {
-    outline: 2px solid var(--color-primary-soft);
+    outline: 2px solid var(--color-line-bold);
     outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
