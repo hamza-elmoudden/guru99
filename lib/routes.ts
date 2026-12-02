@@ -94,14 +94,15 @@ export async function getRouteIndex(): Promise<RouteEntry[]> {
   const blog = single("blogPage");
   const contact = single("contactInfo");
 
+  // changefreq: "weekly" for content pages, "monthly" for the policy and sitemap pages.
   const pages: RouteEntry[] = [
     // The home page also lists the plans, so a plan edit updates it too.
     page("home", "/", home, latest(home?._updatedAt, latestPlan), "weekly", 1),
-    page("about", "/about", about, about?._updatedAt, "monthly", 0.6),
-    page("faq", "/faq", faq, faq?._updatedAt, "monthly", 0.6),
-    page("blog", "/blog", blog, latest(blog?._updatedAt, latestPost), "daily", 0.7),
-    page("contact", "/contact", undefined, contact?._updatedAt, "yearly", 0.5),
-    page("policy", "/policy", undefined, undefined, "yearly", 0.3),
+    page("about", "/about", about, about?._updatedAt, "weekly", 0.6),
+    page("faq", "/faq", faq, faq?._updatedAt, "weekly", 0.6),
+    page("blog", "/blog", blog, latest(blog?._updatedAt, latestPost), "weekly", 0.7),
+    page("contact", "/contact", undefined, contact?._updatedAt, "weekly", 0.5),
+    page("policy", "/policy", undefined, undefined, "monthly", 0.3),
   ];
 
   const planEntries: RouteEntry[] = plans.map((p) => {
@@ -131,7 +132,7 @@ export async function getRouteIndex(): Promise<RouteEntry[]> {
       locales,
       indexed: indexedLocales(path, locales, p),
       lastModified: latest(p._updatedAt, p.publishedAt),
-      changeFrequency: "monthly",
+      changeFrequency: "weekly",
       priority: 0.6,
       publishedAt: p.publishedAt,
     };
