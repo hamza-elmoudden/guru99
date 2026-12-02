@@ -32,7 +32,7 @@ export function resolveCanonical(raw: string | null | undefined, locale: Locale)
   return `${siteUrl}${localized}${url.search}`;
 }
 
-const OG_LOCALES: Record<Locale, string> = { fi: "fi_FI", en: "en_US" };
+const OG_LOCALES: Record<Locale, string> = { en: "en_US", fr: "fr_FR", nl: "nl_BE", de: "de_DE" };
 
 /** Maps a Sanity `seo` object onto Next metadata, with page-level fallbacks. */
 export function buildMetadata(seo: Seo | undefined, fallback: Fallback, locale: Locale): Metadata {
@@ -55,7 +55,8 @@ export function buildMetadata(seo: Seo | undefined, fallback: Fallback, locale: 
     description,
     keywords: seo?.keywords?.length ? seo.keywords : undefined,
     alternates: { canonical, languages },
-    robots: seo?.noIndex ? { index: false, follow: false } : undefined,
+    // Explicit, because a page-level `robots: undefined` would replace the layout default.
+    robots: seo?.noIndex ? { index: false, follow: false } : { index: true, follow: true },
     openGraph: {
       title: tr(seo?.ogTitle) || title,
       description: tr(seo?.ogDescription) || description,
