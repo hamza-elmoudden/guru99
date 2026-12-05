@@ -3,6 +3,12 @@
 
 export type LocaleValue = { en?: string; fr?: string; nl?: string; de?: string } | null | undefined;
 
+/** Per-language slugs (Studio `localeSlug`, projected to plain strings). Missing languages fall back to `en`. */
+export type LocaleSlugs = { en?: string | null; fr?: string | null; nl?: string | null; de?: string | null };
+
+/** Studio `localeKeywords`: one tag list per language. A legacy plain array is still tolerated. */
+export type LocaleKeywords = { en?: string[]; fr?: string[]; nl?: string[]; de?: string[] };
+
 export type SanityImage = {
   _type?: "image";
   asset?: { _ref: string; _type?: "reference" };
@@ -13,7 +19,7 @@ export type SanityImage = {
 export type Seo = {
   metaTitle?: LocaleValue;
   metaDescription?: LocaleValue;
-  keywords?: string[];
+  keywords?: LocaleKeywords | string[] | null;
   canonicalUrl?: string;
   noIndex?: boolean;
   ogTitle?: LocaleValue;
@@ -83,7 +89,7 @@ export type Plan = {
   oldPrice?: number;
   image?: SanityImage;
   salesCount?: number;
-  slug?: string;
+  slugs?: LocaleSlugs | null;
   seo?: Seo;
 };
 
@@ -92,7 +98,7 @@ export type Category = { _id: string; title?: LocaleValue; color?: string };
 export type Post = {
   _id: string;
   title?: LocaleValue;
-  slug?: string;
+  slugs?: LocaleSlugs | null;
   coverImage?: SanityImage;
   categories?: Category[] | null;
   tags?: string[] | null;
@@ -111,6 +117,6 @@ type Availability = { en: boolean; fr: boolean; nl: boolean; de: boolean };
 
 export type RouteIndexData = {
   singletons: (Indexing & { _type: "homePage" | "aboutPage" | "faqPage" | "blogPage" | "contactInfo" })[];
-  plans: (Indexing & Availability & { slug: string; title?: LocaleValue; price?: number; currency?: string })[];
-  posts: (Indexing & Availability & { slug: string; title?: LocaleValue; publishedAt?: string })[];
+  plans: (Indexing & Availability & { slugs: LocaleSlugs; title?: LocaleValue; price?: number; currency?: string })[];
+  posts: (Indexing & Availability & { slugs: LocaleSlugs; title?: LocaleValue; publishedAt?: string })[];
 };

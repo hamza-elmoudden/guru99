@@ -1,5 +1,5 @@
 // JSON-LD builders following the shapes in schema_query/schema.js.txt.
-import { INTL_LOCALES, LOCALES, localePath, t, type Locale } from "./i18n";
+import { INTL_LOCALES, LOCALES, localePath, slugFor, t, type Locale } from "./i18n";
 import { siteUrl } from "./sanity/env";
 import { hasImage, urlFor } from "./sanity/image";
 import type { ContactInfo, FaqPage, Plan } from "./sanity/types";
@@ -51,7 +51,7 @@ export function websiteNode(locale: Locale) {
 }
 
 export function productNode(plan: Plan, locale: Locale) {
-  const url = `${siteUrl}${localePath(locale, `/plans/${plan.slug}`)}`;
+  const url = `${siteUrl}${localePath(locale, `/plans/${slugFor(plan.slugs, locale)}`)}`;
   return {
     "@type": "Product",
     "@id": `${url}#product`,
@@ -60,7 +60,7 @@ export function productNode(plan: Plan, locale: Locale) {
     image: hasImage(plan.image) ? [urlFor(plan.image).width(1200).url()] : undefined,
     brand: { "@type": "Brand", name: SITE_NAME },
     category: "IPTV Subscription",
-    sku: plan.slug,
+    sku: slugFor(plan.slugs, "en"),
     aggregateRating: ratingNode(plan),
     offers: {
       "@type": "Offer",

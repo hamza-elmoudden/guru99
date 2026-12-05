@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { LOCALE_PREFIX, LOCALES, localePath, preferredLocale, t, type Locale } from "./i18n";
+import { LOCALE_PREFIX, LOCALES, keywordsFor, localePath, preferredLocale, t, type Locale } from "./i18n";
 import { siteUrl } from "./sanity/env";
 import { hasImage, urlFor } from "./sanity/image";
 import type { Seo } from "./sanity/types";
@@ -10,7 +10,16 @@ import { SITE_NAME } from "./site";
  * `locales` lists the languages that have their own content (default: both). A page viewed in
  * a language it lacks only shows fallback text, so it canonicalizes to a language that has it.
  */
-type Fallback = { title?: string; description?: string; path: string; locales?: readonly Locale[] };
+type Fallback = {
+  title?: string;
+  description?: string;
+  path: string;
+  /** Per-language paths when the slug differs by language (defaults to `path` for all). */
+  paths?: Partial<Record<Locale, string>>;
+  /** Locale-less path actually requested, when it can differ from this language's path (another language's slug). */
+  requestPath?: string;
+  locales?: readonly Locale[];
+};
 
 /**
  * Resolves the editor-written `seo.canonicalUrl` for one language. Editors enter
@@ -40,11 +49,20 @@ export function buildMetadata(seo: Seo | undefined, fallback: Fallback, locale: 
   const title = tr(seo?.metaTitle) || fallback.title || SITE_NAME;
   const description = tr(seo?.metaDescription) || fallback.description || undefined;
   const available = fallback.locales?.length ? fallback.locales : LOCALES;
-  const url = (l: Locale) => `${siteUrl}${localePath(l, fallback.path)}`;
+  const url = (l: Locale) => `${siteUrl}${localePath(l, fallback.paths?.[l] ?? fallback.path)}`;
   const canonicalLocale = available.includes(locale) ? locale : preferredLocale(available);
   const canonical = resolveCanonical(seo?.canonicalUrl, canonicalLocale) || url(canonicalLocale);
-  const languages: Record<string, string> = Object.fromEntries(available.map((l) => [l, url(l)]));
-  languages["x-default"] = url(preferredLocale(available));
+  // hreflang may only list indexable, self-canonical URLs, and only on a page that is one of them;
+  // anything else conflicts with rel=canonical or lacks a self-reference.
+  const alternates = seo?.noIndex
+    ? []
+    : available.filter((l) => (resolveCanonical(seo?.canonicalUrl, l) || url(l)) === url(l));
+  const requested = fallback.requestPath ? `${siteUrl}${localePath(locale, fallback.requestPath)}` : url(locale);
+  let languages: Record<string, string> | undefined;
+  if (alternates.includes(locale) && requested === url(locale)) {
+    languages = Object.fromEntries(alternates.map((l) => [l, url(l)]));
+    languages["x-default"] = url(preferredLocale(alternates));
+  }
   const ogImage = hasImage(seo?.ogImage)
     ? urlFor(seo.ogImage).width(1200).height(630).fit("crop").url()
     : undefined;
@@ -53,7 +71,7 @@ export function buildMetadata(seo: Seo | undefined, fallback: Fallback, locale: 
     // An editor-written metaTitle is used verbatim; fallbacks get the "| IPTV Pro" template.
     title: tr(seo?.metaTitle) ? { absolute: title } : title,
     description,
-    keywords: seo?.keywords?.length ? seo.keywords : undefined,
+    keywords: keywordsFor(seo?.keywords, locale).length ? keywordsFor(seo?.keywords, locale) : undefined,
     alternates: { canonical, languages },
     // Explicit, because a page-level `robots: undefined` would replace the layout default.
     robots: seo?.noIndex ? { index: false, follow: false } : { index: true, follow: true },

@@ -1,4 +1,4 @@
-import type { LocaleValue } from "./sanity/types";
+import type { LocaleKeywords, LocaleSlugs, LocaleValue } from "./sanity/types";
 
 /** Must match SUPPORTED_LANGUAGES in the Studio (../sanit-iptv/schemaTypes/locale.ts). */
 export const LOCALES = ["en", "fr", "nl", "de"] as const;
@@ -29,6 +29,19 @@ export function t(field: LocaleValue, locale: Locale): string {
   return field[locale] || field[CONTENT_LOCALE] || LOCALES.map((l) => field[l]).find(Boolean) || "";
 }
 
+/** Slug of a document in `locale`, falling back to the default language, then any other. */
+export function slugFor(slugs: LocaleSlugs | null | undefined, locale: Locale): string {
+  if (!slugs) return "";
+  return slugs[locale] || slugs[CONTENT_LOCALE] || LOCALES.map((l) => slugs[l]).find(Boolean) || "";
+}
+
+/** Keyword list in `locale` (default language as fallback). Accepts the legacy plain array. */
+export function keywordsFor(keywords: LocaleKeywords | string[] | null | undefined, locale: Locale): string[] {
+  if (!keywords) return [];
+  if (Array.isArray(keywords)) return keywords;
+  return keywords[locale]?.length ? keywords[locale]! : keywords[CONTENT_LOCALE] ?? [];
+}
+
 /** Prefixes an app path with the locale: ("fr", "/plans") → "/fr/plans", ("en", "/#plans") → "/en#plans". */
 export function localePath(locale: Locale, path: string) {
   if (path === "/" || path === "") return `/${locale}`;
@@ -47,10 +60,13 @@ export function preferredLocale(available: readonly Locale[]): Locale {
 /** Matches a leading locale segment, e.g. "/fr" in "/fr/plans". */
 export const LOCALE_PREFIX = new RegExp(`^/(${LOCALES.join("|")})(?=/|$)`);
 
-/** Swaps the locale segment of a pathname (used by the language switcher). */
-export function switchLocalePath(pathname: string, to: Locale) {
+/** Locale-less paths that differ by language, keyed by each language's path: "/plans/3-mois" → { de: "/plans/3-monate", … }. */
+export type SlugPaths = Record<string, Record<Locale, string>>;
+
+/** Swaps the locale segment of a pathname, and its slug when that differs by language (used by the language switcher). */
+export function switchLocalePath(pathname: string, to: Locale, slugPaths: SlugPaths = {}) {
   const rest = pathname.replace(LOCALE_PREFIX, "");
-  return `/${to}${rest}`;
+  return `/${to}${slugPaths[rest]?.[to] ?? rest}`;
 }
 
 const dictionary = {

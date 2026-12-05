@@ -1,7 +1,13 @@
 import { LOCALES } from "../i18n";
 
 // GROQ queries, based on schema_query/sanity-queries.txt.
-// Change from the source file: slugs are projected to plain strings ("slug": slug.current).
+// Change from the source file: slugs are per language (Studio `localeSlug`) and projected to
+// plain strings: "slugs": { en, fr, nl, de }. A legacy single `slug.current` counts as the English slug.
+const SLUG_EN = `coalesce(slug.en.current, slug.current)`;
+const SLUGS = `"slugs": { ${LOCALES.map((l) => `"${l}": ${l === "en" ? SLUG_EN : `slug.${l}.current`}`).join(", ")} }`;
+const HAS_SLUG = `defined(${SLUG_EN})`;
+// A document is reachable under the slug of any of its languages (the page canonicalizes to its own language's slug).
+const SLUG_MATCH = `$slug in [${SLUG_EN}, ${LOCALES.filter((l) => l !== "en").map((l) => `slug.${l}.current`).join(", ")}]`;
 
 const SEO = `seo {
   metaTitle, metaDescription, keywords, canonicalUrl, noIndex,
@@ -42,26 +48,26 @@ export const INFO_SECTIONS_QUERY = `*[_type == "infoSection"] | order(_createdAt
 
 const PLAN_FIELDS = `
   _id, title, shortDescription, description, currency, price, oldPrice,
-  image, salesCount, "slug": slug.current, ${SEO}
+  image, salesCount, ${SLUGS}, ${SEO}
 `;
 
-export const PLANS_QUERY = `*[_type == "plan" && defined(slug.current)] | order(price asc) {
+export const PLANS_QUERY = `*[_type == "plan" && ${HAS_SLUG}] | order(price asc) {
   ${PLAN_FIELDS}
 }`;
 
-export const PLAN_BY_SLUG_QUERY = `*[_type == "plan" && slug.current == $slug][0] {
+export const PLAN_BY_SLUG_QUERY = `*[_type == "plan" && ${SLUG_MATCH}][0] {
   ${PLAN_FIELDS}
 }`;
 
 
 const POST_CARD_FIELDS = `
-  _id, title, "slug": slug.current, coverImage,
+  _id, title, ${SLUGS}, coverImage,
   categories[]-> { _id, title, color },
   tags, author-> { name, avatar }, status, publishedAt, featured, excerpt
 `;
 
 // Only published posts are public. Featured posts are pinned to the top.
-const PUBLISHED_POSTS = `*[_type == "post" && status == "published" && defined(slug.current)]`;
+const PUBLISHED_POSTS = `*[_type == "post" && status == "published" && ${HAS_SLUG}]`;
 
 export const POSTS_PAGE_QUERY = `{
   "total": count(${PUBLISHED_POSTS}),
@@ -70,7 +76,7 @@ export const POSTS_PAGE_QUERY = `{
   }
 }`;
 
-export const POST_BY_SLUG_QUERY = `${PUBLISHED_POSTS}[slug.current == $slug][0] {
+export const POST_BY_SLUG_QUERY = `${PUBLISHED_POSTS}[${SLUG_MATCH}][0] {
   ${POST_CARD_FIELDS}, body, ${SEO}
 }`;
 
@@ -85,12 +91,12 @@ export const ROUTE_INDEX_QUERY = `{
   "singletons": *[_type in ["homePage", "aboutPage", "faqPage", "blogPage", "contactInfo"]] {
     _type, _updatedAt, ${INDEXING}
   },
-  "plans": *[_type == "plan" && defined(slug.current)] | order(price asc) {
-    "slug": slug.current, _updatedAt, title, price, currency,
+  "plans": *[_type == "plan" && ${HAS_SLUG}] | order(price asc) {
+    ${SLUGS}, _updatedAt, title, price, currency,
     ${AVAILABILITY("description")}, ${INDEXING}
   },
   "posts": ${PUBLISHED_POSTS} | order(publishedAt desc) {
-    "slug": slug.current, _updatedAt, publishedAt, title,
+    ${SLUGS}, _updatedAt, publishedAt, title,
     ${AVAILABILITY("body")}, ${INDEXING}
   }
 }`;
