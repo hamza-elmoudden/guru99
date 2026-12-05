@@ -23,15 +23,22 @@ export function MoviesTrack({ movies }: { movies: Movie[] }) {
     if (!el) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0;
+    let visible = true;
     const tick = () => {
+      raf = 0;
+      if (!visible) return;
       const box = el.getBoundingClientRect();
       const cx = box.left + box.width / 2;
       const reach = Math.min(260, box.width / 2);
       let best = -1;
       let bestIdx = 0;
-      items.current.forEach((f, i) => {
-        if (!f) return;
-        const r = f.getBoundingClientRect();
+      // Read every rect first, then write styles, so the browser lays out once per frame
+      // instead of once per poster (forced reflow).
+      const list = items.current;
+      const rects: (DOMRect | null)[] = list.map((f) => (f ? f.getBoundingClientRect() : null));
+      list.forEach((f, i) => {
+        const r = rects[i];
+        if (!f || !r) return;
         const d = Math.abs(r.left + r.width / 2 - cx);
         const t = Math.max(0, 1 - d / reach);
         const e = t * t * (3 - 2 * t);
@@ -54,8 +61,17 @@ export function MoviesTrack({ movies }: { movies: Movie[] }) {
       if (best > 0) setActive(bestIdx % movies.length);
       if (!reduce) raf = requestAnimationFrame(tick);
     };
+    // Only run the per-frame poster effect while the track is on screen.
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible && !raf && !reduce) raf = requestAnimationFrame(tick);
+    });
+    io.observe(el);
     tick();
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(raf);
+    };
   }, [movies.length, loop.length]);
 
   return (
