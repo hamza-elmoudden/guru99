@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
-import { LANGUAGE_NAMES, LOCALE_COOKIE, LOCALES, switchLocalePath, type Locale } from "@/lib/i18n";
+import { LANGUAGE_NAMES, LOCALE_COOKIE, LOCALES, switchLocalePath, type Locale, type SlugPaths } from "@/lib/i18n";
 import type { NavItem } from "@/lib/site";
 import { CountryFlag, type FlagCode } from "./CountryFlag";
 import { Logo } from "./Logo";
@@ -14,6 +14,7 @@ const navCta =
 type Props = {
   items: NavItem[];
   locale: Locale;
+  slugPaths: SlugPaths;
   homeHref: string;
   ctaHref: string;
   ctaLabel: string;
@@ -27,11 +28,13 @@ const LOCALE_FLAGS: Record<Locale, FlagCode> = { en: "GB", fr: "FR", nl: "BE", d
 function LanguageSwitch({
   locale,
   pathname,
+  slugPaths,
   label,
   mobile = false,
 }: {
   locale: Locale;
   pathname: string;
+  slugPaths: SlugPaths;
   label: string;
   mobile?: boolean;
 }) {
@@ -89,7 +92,7 @@ function LanguageSwitch({
         {LOCALES.map((l) => (
           <li key={l}>
             <Link
-              href={switchLocalePath(pathname, l)}
+              href={switchLocalePath(pathname, l, slugPaths)}
               className="flex items-center gap-3 rounded-lg px-3 py-2 text-[0.88rem] font-medium text-muted transition-colors duration-200 hover:bg-elevated hover:text-heading aria-[current=true]:bg-badge-bg aria-[current=true]:text-badge-fg"
               hrefLang={l}
               lang={l}
@@ -110,7 +113,7 @@ function LanguageSwitch({
   );
 }
 
-export function Navbar({ items, locale, homeHref, ctaHref, ctaLabel, menuLabel, languageLabel }: Props) {
+export function Navbar({ items, locale, slugPaths, homeHref, ctaHref, ctaLabel, menuLabel, languageLabel }: Props) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -158,14 +161,14 @@ export function Navbar({ items, locale, homeHref, ctaHref, ctaLabel, menuLabel, 
         </div>
 
         <div className="flex items-center gap-3 max-md:hidden">
-          <LanguageSwitch locale={locale} pathname={pathname} label={languageLabel} />
+          <LanguageSwitch locale={locale} pathname={pathname} slugPaths={slugPaths} label={languageLabel} />
           <Link href={ctaHref} className={`${navCta} h-9 px-4 text-[0.88rem]`}>
             {ctaLabel}
           </Link>
         </div>
 
         <div className="hidden items-center gap-3 max-md:flex">
-        <LanguageSwitch locale={locale} pathname={pathname} label={languageLabel} mobile />
+        <LanguageSwitch locale={locale} pathname={pathname} slugPaths={slugPaths} label={languageLabel} mobile />
         <button
           type="button"
           className="group flex size-10 cursor-pointer flex-col items-center justify-center gap-[5px] rounded-lg border border-line bg-panel transition-colors hover:border-line-strong"
