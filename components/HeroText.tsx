@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef } from "react";
-import gsap from "gsap";
 
 const CARET = "var(--accent-text)"; // indigo caret on the dark hero
 
@@ -48,15 +47,23 @@ export function HeroTitle({ text, className }: { text: string; className?: strin
     };
     render(0);
 
-    const ctx = gsap.context(() => {
-      const state = { n: 0 };
-      const update = () => render(Math.round(state.n));
-      gsap
-        .timeline({ delay: 0.25 })
-        .to(state, { n: len, duration: Math.min(2.4, Math.max(1, len * 0.045)), ease: "none", onUpdate: update })
-        .to({}, { duration: 1.6 })
-        .call(() => render(len, false));
-    }, el);
+    // Plain rAF typing loop (no animation library: keeps GSAP out of the bundle).
+    const typeMs = Math.min(2.4, Math.max(1, len * 0.045)) * 1000;
+    const startDelay = 250;
+    const holdMs = 1600;
+    let raf = 0;
+    let t0 = 0;
+    const step = (now: number) => {
+      t0 ||= now;
+      const t = now - t0 - startDelay;
+      if (t < 0) render(0);
+      else if (t < typeMs) render(Math.round((t / typeMs) * len));
+      else if (t < typeMs + holdMs) render(len);
+      else return render(len, false);
+      raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    const ctx = { revert: () => cancelAnimationFrame(raf) };
 
     return () => {
       ctx.revert();
@@ -89,24 +96,24 @@ export function HeroTitle({ text, className }: { text: string; className?: strin
   );
 }
 
-/** Fades/slides a block of children in sequence (used for the hero paragraph, buttons, stats). */
+/** Slides a block of children in sequence (used for the hero paragraph, buttons, stats). */
 export function HeroReveal({ children, className }: { children: React.ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = ref.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const ctx = gsap.context(() => {
-      gsap.from(el.children, {
-        y: 20,
-        opacity: 0,
-        duration: 0.8,
-        ease: "power3.out",
-        stagger: 0.12,
-        delay: 0.5,
-      });
-    }, el);
-    return () => ctx.revert();
+    // Slide only: never hide the content. The first child is the LCP paragraph and an
+    // opacity:0 start (set after hydration) delays its paint by the whole animation.
+    const anims = Array.from(el.children).map((child, i) =>
+      child.animate([{ transform: "translateY(16px)" }, { transform: "none" }], {
+        duration: 600,
+        delay: i * 100,
+        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+        fill: "backwards",
+      }),
+    );
+    return () => anims.forEach((a) => a.cancel());
   }, []);
 
   return (
