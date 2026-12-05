@@ -82,7 +82,7 @@ export default async function SitemapPage() {
               "@type": "ListItem",
               position: i + 1,
               name: label(entry),
-              url: absoluteUrl(targetOf(entry), entry.path),
+              url: absoluteUrl(targetOf(entry), entry.paths[targetOf(entry)]),
             })),
           },
         }}
@@ -112,7 +112,7 @@ export default async function SitemapPage() {
                   return (
                     <li key={entry.path} className="flex items-center gap-2 pr-2">
                       <Link
-                        href={localePath(target, entry.path)}
+                        href={localePath(target, entry.paths[target])}
                         hrefLang={target}
                         className="group flex min-w-0 flex-1 items-center gap-3 rounded-lg px-4 py-3 text-[0.93rem] text-fg transition-colors duration-200 hover:bg-elevated hover:text-heading focus-visible:bg-elevated max-[480px]:px-3"
                       >
@@ -133,7 +133,7 @@ export default async function SitemapPage() {
                           entry.locales.includes(l) ? (
                             <Link
                               key={l}
-                              href={localePath(l, entry.path)}
+                              href={localePath(l, entry.paths[l])}
                               hrefLang={l}
                               lang={l}
                               title={LANGUAGE_NAMES[l]}

@@ -25,7 +25,9 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/plans/[slu
   return buildMetadata(plan.seo, {
     title: tr(plan.title),
     description: tr(plan.shortDescription),
-    path: `/plans/${slug}`,
+    path: route?.path ?? `/plans/${slug}`,
+    paths: route?.paths,
+    requestPath: `/plans/${slug}`,
     locales: route?.locales,
   }, locale);
 }

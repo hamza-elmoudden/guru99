@@ -6,7 +6,7 @@ import { Suspense } from "react";
 import { JsonLd } from "@/components/JsonLd";
 import { CategoryChips, formatDate } from "@/components/PostCard";
 import { getPost } from "@/lib/data";
-import { altText, localePath } from "@/lib/i18n";
+import { altText, localePath, slugFor } from "@/lib/i18n";
 import { getI18n } from "@/lib/locale";
 import { backLink, chip, proseText, sectionTitle, sectionTop } from "@/lib/ui";
 import { ORG_ID } from "@/lib/jsonld";
@@ -26,7 +26,9 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/blog/[slug
   const meta = buildMetadata(post.seo, {
     title: tr(post.title),
     description: tr(post.excerpt),
-    path: `/blog/${slug}`,
+    path: route?.path ?? `/blog/${slug}`,
+    paths: route?.paths,
+    requestPath: `/blog/${slug}`,
     locales: route?.locales,
   }, locale);
   return {
@@ -64,7 +66,7 @@ async function PostDetails({ params }: Pick<PageProps<"/[lang]/blog/[slug]">, "p
   if (!post) notFound();
 
   const title = tr(post.title);
-  const url = `${siteUrl}${localePath(locale, `/blog/${slug}`)}`;
+  const url = `${siteUrl}${localePath(locale, `/blog/${slugFor(post.slugs, locale)}`)}`;
   const cover = hasImage(post.coverImage) ? urlFor(post.coverImage).width(1600).height(900).fit("crop").url() : null;
 
   return (

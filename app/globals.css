@@ -600,3 +600,9 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Skip style/layout/paint for below-the-fold home sections until they near the viewport. */
+main > section:nth-of-type(n + 3) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 800px;
+}

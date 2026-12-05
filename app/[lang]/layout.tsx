@@ -9,6 +9,7 @@ import { getContactInfo, getFooter, getNavbar } from "@/lib/data";
 import { LOCALES, t } from "@/lib/i18n";
 import { graph, organizationNode, websiteNode } from "@/lib/jsonld";
 import { getI18n } from "@/lib/locale";
+import { getSlugPaths } from "@/lib/routes";
 import { siteUrl } from "@/lib/sanity/env";
 import { SITE_NAME, buildNav } from "@/lib/site";
 import "../globals.css";
@@ -43,10 +44,11 @@ async function currentYear() {
 
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const { locale, ui, href } = await getI18n();
-  const [navbar, footer, contact, year] = await Promise.all([
+  const [navbar, footer, contact, slugPaths, year] = await Promise.all([
     getNavbar(),
     getFooter(),
     getContactInfo(),
+    getSlugPaths(),
     currentYear(),
   ]);
   const nav = buildNav(navbar, locale);
@@ -58,6 +60,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
         <Navbar
           items={nav}
           locale={locale}
+          slugPaths={slugPaths}
           homeHref={href("/")}
           ctaHref={href("/#plans")}
           ctaLabel={ui.subscribeNow}
