@@ -1,4 +1,4 @@
-import { altText, getDict, localePath, t, type Locale } from "@/lib/i18n";
+import { altText, getDict, localePath, slugFor, t, type Locale } from "@/lib/i18n";
 import { getI18n } from "@/lib/locale";
 import { hasImage, urlFor } from "@/lib/sanity/image";
 import type { Plan, PlanSection } from "@/lib/sanity/types";
@@ -23,7 +23,7 @@ export function toPlanCard(plan: Plan, locale: Locale, featuredId?: string): Pla
   const title = t(plan.title, locale);
   return {
     id: plan._id,
-    href: localePath(locale, `/plans/${plan.slug}`),
+    href: localePath(locale, `/plans/${slugFor(plan.slugs, locale)}`),
     title,
     shortDescription: t(plan.shortDescription, locale),
     description: t(plan.description, locale),

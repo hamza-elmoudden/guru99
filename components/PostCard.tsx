@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { altText, INTL_LOCALES, localePath, t, type Locale } from "@/lib/i18n";
+import { altText, INTL_LOCALES, localePath, slugFor, t, type Locale } from "@/lib/i18n";
 import { getI18n } from "@/lib/locale";
 import { hasImage, urlFor } from "@/lib/sanity/image";
 import type { Post } from "@/lib/sanity/types";
@@ -28,7 +28,7 @@ export async function PostCard({ post }: { post: Post }) {
   const { locale, ui, tr } = await getI18n();
   const title = tr(post.title);
   return (
-    <Link href={localePath(locale, `/blog/${post.slug}`)} className={`group flex flex-col overflow-hidden rounded-2xl text-inherit transition duration-300 hover:-translate-y-1 ${
+    <Link href={localePath(locale, `/blog/${slugFor(post.slugs, locale)}`)} className={`group flex flex-col overflow-hidden rounded-2xl text-inherit transition duration-300 hover:-translate-y-1 ${
         post.featured
           ? "border-gradient-secondary shadow-featured hover:shadow-featured-hover"
           : "border border-line-strong bg-panel shadow-card hover:border-line-bold hover:bg-elevated hover:shadow-card-hover"
