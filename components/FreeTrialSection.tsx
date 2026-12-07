@@ -3,7 +3,7 @@ import { IconArrowRight } from "@/components/Icons";
 import { getI18n } from "@/lib/locale";
 import { btnAccent, btnLarge, FREE_TRIAL_HASH, section, sectionEyebrow, surfaces, type Surface } from "@/lib/ui";
 
-/** Home page call to action (after the reviews): request a free 24-hour trial via the contact form. */
+/** Call to action (home page after the reviews, and below each plan page): request a free 24-hour trial via the contact form. */
 export async function FreeTrialSection({ id = "free-trial-cta", surface = "tint" }: { id?: string; surface?: Surface }) {
   const { ui, href } = await getI18n();
   const t = ui.trial;
