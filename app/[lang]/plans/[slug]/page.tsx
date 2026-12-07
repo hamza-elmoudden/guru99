@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { FreeTrialSection } from "@/components/FreeTrialSection";
 import { JsonLd } from "@/components/JsonLd";
 import { OrderForm } from "@/components/OrderForm";
 import { toPlanCard } from "@/components/PricingSection";
@@ -36,11 +37,14 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/plans/[slu
 // <Suspense> so the route's App Shell stays shared across every plan link.
 export default function PlanPage({ params }: PageProps<"/[lang]/plans/[slug]">) {
   return (
-    <section className={sectionTop}>
-      <Suspense fallback={<PlanSkeleton />}>
-        <PlanDetails params={params} />
-      </Suspense>
-    </section>
+    <>
+      <section className={sectionTop}>
+        <Suspense fallback={<PlanSkeleton />}>
+          <PlanDetails params={params} />
+        </Suspense>
+      </section>
+      <FreeTrialSection />
+    </>
   );
 }
 
