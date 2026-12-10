@@ -35,11 +35,18 @@ export function slugFor(slugs: LocaleSlugs | null | undefined, locale: Locale): 
   return slugs[locale] || slugs[CONTENT_LOCALE] || LOCALES.map((l) => slugs[l]).find(Boolean) || "";
 }
 
+/** Splits comma- or newline-separated keyword text; tag lists pass through the same cleanup. */
+function splitKeywords(value: string | string[] | undefined): string[] {
+  const list = typeof value === "string" ? value.split(/[,\n]/) : (value ?? []);
+  return list.map((keyword) => keyword.trim()).filter(Boolean);
+}
+
 /** Keyword list in `locale` (default language as fallback). Accepts the legacy plain array. */
 export function keywordsFor(keywords: LocaleKeywords | string[] | null | undefined, locale: Locale): string[] {
   if (!keywords) return [];
-  if (Array.isArray(keywords)) return keywords;
-  return keywords[locale]?.length ? keywords[locale]! : keywords[CONTENT_LOCALE] ?? [];
+  if (Array.isArray(keywords)) return splitKeywords(keywords);
+  const own = splitKeywords(keywords[locale]);
+  return own.length ? own : splitKeywords(keywords[CONTENT_LOCALE]);
 }
 
 /** Prefixes an app path with the locale: ("fr", "/plans") → "/fr/plans", ("en", "/#plans") → "/en#plans". */
@@ -128,6 +135,12 @@ const dictionary = {
         { stat: "All Platforms", title: "Multi-Device Compatibility", text: "Stream effortlessly across Samsung & LG Smart TVs, Amazon Firestick, Apple TV, Android boxes, iOS, Windows, Mac, and MAG portals." },
         { stat: "EPG + Catch-Up", title: "24/7 Entertainment", text: "Non-stop round-the-clock streaming complete with a real-time Electronic Program Guide (EPG), 7-day TV catch-up, and dedicated 24/7 assistance." },
       ],
+    },
+    countries: {
+      label: "IPTV Worldwide",
+      title: "Watch IPTV From Any Country",
+      sub: "Stream IPTV Belgium at home, on holiday or as an expat. Live TV channels, sports, movies and series on your Smart TV, phone or tablet, wherever you have internet.",
+      more: "IPTV for viewers in these countries and many more",
     },
     testimonials: {
       label: "Testimonials",
@@ -349,6 +362,12 @@ const dictionary = {
         { stat: "EPG + Replay", title: "Divertissement 24/7", text: "Du streaming non-stop 24 h/24 avec guide des programmes (EPG) en temps réel, replay sur 7 jours et assistance dédiée 24/7." },
       ],
     },
+    countries: {
+      label: "IPTV dans le monde",
+      title: "Regardez l'IPTV depuis n'importe quel pays",
+      sub: "Profitez d'IPTV Belgium chez vous, en vacances ou comme expatrié. Chaînes TV en direct, sport, films et séries sur Smart TV, téléphone ou tablette, partout où vous avez internet.",
+      more: "L'IPTV pour les téléspectateurs de ces pays et de bien d'autres",
+    },
     testimonials: {
       label: "Témoignages",
       title: "Adoré par les téléspectateurs partout en Europe",
@@ -569,6 +588,12 @@ const dictionary = {
         { stat: "EPG + Catch-up", title: "24/7 entertainment", text: "Non-stop streaming, de klok rond, met een realtime elektronische programmagids (EPG), 7 dagen terugkijken en toegewijde support 24/7." },
       ],
     },
+    countries: {
+      label: "IPTV wereldwijd",
+      title: "IPTV kijken vanuit elk land",
+      sub: "Stream IPTV Belgium thuis, op vakantie of als expat. Live tv-zenders, sport, films en series op uw smart-tv, telefoon of tablet, overal waar u internet hebt.",
+      more: "IPTV voor kijkers in deze landen en nog veel meer",
+    },
     testimonials: {
       label: "Ervaringen",
       title: "Geliefd bij kijkers in heel Europa",
@@ -788,6 +813,12 @@ const dictionary = {
         { stat: "Alle Plattformen", title: "Auf allen Geräten", text: "Streamen Sie mühelos auf Samsung- und LG-Smart-TVs, Amazon Firestick, Apple TV, Android-Boxen, iOS, Windows, Mac und MAG-Portalen." },
         { stat: "EPG + Catch-up", title: "Unterhaltung rund um die Uhr", text: "Streaming ohne Pause, rund um die Uhr – mit Echtzeit-Programmführer (EPG), 7 Tagen Catch-up-TV und persönlichem Support 24/7." },
       ],
+    },
+    countries: {
+      label: "IPTV weltweit",
+      title: "IPTV in jedem Land schauen",
+      sub: "Streamen Sie IPTV Belgium zu Hause, im Urlaub oder als Expat. Live-TV-Sender, Sport, Filme und Serien auf Smart-TV, Handy oder Tablet, überall mit Internet.",
+      more: "IPTV für Zuschauer in diesen und vielen weiteren Ländern",
     },
     testimonials: {
       label: "Kundenstimmen",
