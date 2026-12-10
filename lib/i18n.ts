@@ -11,8 +11,8 @@ export function isLocale(value: unknown): value is Locale {
 /** Studio's default (required) language — the fallback when a translation is missing. */
 export const CONTENT_LOCALE: Locale = "en";
 
-/** Language that locale-less URLs open in (NEXT_PUBLIC_SITE_LOCALE, default "en" — the Studio's default language). */
-export const DEFAULT_LOCALE: Locale = isLocale(process.env.NEXT_PUBLIC_SITE_LOCALE) ? process.env.NEXT_PUBLIC_SITE_LOCALE : CONTENT_LOCALE;
+/** Language that locale-less URLs open in (NEXT_PUBLIC_SITE_LOCALE, default "nl"). */
+export const DEFAULT_LOCALE: Locale = isLocale(process.env.NEXT_PUBLIC_SITE_LOCALE) ? process.env.NEXT_PUBLIC_SITE_LOCALE : "nl";
 
 /** Cookie holding the visitor's chosen language (set by the language switcher and the `/` redirect in proxy.ts). */
 export const LOCALE_COOKIE = "NEXT_LOCALE";
@@ -161,6 +161,9 @@ const dictionary = {
       points: ["Full access to all channels & VOD", "No payment details required", "Activated within minutes"],
       cta: "Get my free 24h trial",
       note: "Send the form and we will send you your trial login.",
+      popupBadge: "24h FREE",
+      later: "No thanks",
+      close: "Close",
     },
     plans: {
       label: "Plans",
@@ -202,6 +205,8 @@ const dictionary = {
       sending: "Sending…",
       success: "Thank you! Your order was received. We will contact you shortly.",
       whatsapp: "Message us on WhatsApp",
+      waMessage: "New order\nPlan: {plan}\nFull name: {name}\nEmail: {email}",
+      waSend: "Send my order on WhatsApp",
       back: "← All plans",
     },
     contact: {
@@ -223,6 +228,8 @@ const dictionary = {
       address: "Address",
       trialSubject: "Free 24h trial request",
       trialNote: "🎁 Free 24-hour trial request: fill in your details and we will send your trial login.",
+      trialWaMessage: "Free 24h trial request\nFull name: {name}\nEmail: {email}",
+      trialWaSend: "Send my trial request on WhatsApp",
     },
     form: {
       required: "Please fill in all required fields.",
@@ -374,6 +381,9 @@ const dictionary = {
       points: ["Accès complet aux chaînes et à la VOD", "Aucune donnée de paiement requise", "Activation en quelques minutes"],
       cta: "Obtenir mon essai gratuit 24 h",
       note: "Envoyez le formulaire et nous vous enverrons vos identifiants d'essai.",
+      popupBadge: "24 h GRATUIT",
+      later: "Non merci",
+      close: "Fermer",
     },
     plans: {
       label: "Forfaits",
@@ -415,6 +425,8 @@ const dictionary = {
       sending: "Envoi…",
       success: "Merci ! Votre commande a bien été reçue. Nous vous contacterons très vite.",
       whatsapp: "Écrivez-nous sur WhatsApp",
+      waMessage: "Nouvelle commande\nForfait : {plan}\nNom complet : {name}\nE-mail : {email}",
+      waSend: "Envoyer ma commande sur WhatsApp",
       back: "← Tous les forfaits",
     },
     contact: {
@@ -436,6 +448,8 @@ const dictionary = {
       address: "Adresse",
       trialSubject: "Demande d'essai gratuit 24 h",
       trialNote: "🎁 Demande d'essai gratuit de 24 heures : remplissez vos coordonnées et nous vous enverrons vos identifiants d'essai.",
+      trialWaMessage: "Demande d'essai gratuit 24 h\nNom complet : {name}\nE-mail : {email}",
+      trialWaSend: "Envoyer ma demande d'essai sur WhatsApp",
     },
     form: {
       required: "Veuillez remplir tous les champs obligatoires.",
@@ -587,6 +601,9 @@ const dictionary = {
       points: ["Volledige toegang tot alle zenders & VOD", "Geen betaalgegevens nodig", "Binnen enkele minuten geactiveerd"],
       cta: "Vraag mijn gratis 24u-proef aan",
       note: "Verstuur het formulier en we sturen je je proeflogin.",
+      popupBadge: "24 u GRATIS",
+      later: "Nee, bedankt",
+      close: "Sluiten",
     },
     plans: {
       label: "Abonnementen",
@@ -628,6 +645,8 @@ const dictionary = {
       sending: "Verzenden…",
       success: "Bedankt! We hebben je bestelling ontvangen en nemen snel contact met je op.",
       whatsapp: "Stuur ons een bericht op WhatsApp",
+      waMessage: "Nieuwe bestelling\nAbonnement: {plan}\nVolledige naam: {name}\nE-mail: {email}",
+      waSend: "Stuur mijn bestelling via WhatsApp",
       back: "← Alle abonnementen",
     },
     contact: {
@@ -649,6 +668,8 @@ const dictionary = {
       address: "Adres",
       trialSubject: "Aanvraag gratis 24u-proef",
       trialNote: "🎁 Aanvraag gratis proef van 24 uur: vul je gegevens in en we sturen je je proeflogin.",
+      trialWaMessage: "Aanvraag gratis proef van 24 u\nVolledige naam: {name}\nE-mail: {email}",
+      trialWaSend: "Stuur mijn proefaanvraag via WhatsApp",
     },
     form: {
       required: "Vul alle verplichte velden in.",
@@ -800,6 +821,9 @@ const dictionary = {
       points: ["Voller Zugriff auf alle Sender & VOD", "Keine Zahlungsdaten erforderlich", "In wenigen Minuten aktiviert"],
       cta: "Meinen kostenlosen 24h-Test holen",
       note: "Sende das Formular ab und wir schicken dir deine Test-Zugangsdaten.",
+      popupBadge: "24 Std. GRATIS",
+      later: "Nein, danke",
+      close: "Schließen",
     },
     plans: {
       label: "Pakete",
@@ -841,6 +865,8 @@ const dictionary = {
       sending: "Wird gesendet…",
       success: "Vielen Dank! Ihre Bestellung ist eingegangen. Wir melden uns in Kürze.",
       whatsapp: "Schreiben Sie uns auf WhatsApp",
+      waMessage: "Neue Bestellung\nPaket: {plan}\nVollständiger Name: {name}\nE-Mail: {email}",
+      waSend: "Bestellung per WhatsApp senden",
       back: "← Alle Pakete",
     },
     contact: {
@@ -862,6 +888,8 @@ const dictionary = {
       address: "Adresse",
       trialSubject: "Anfrage kostenloser 24h-Test",
       trialNote: "🎁 Anfrage für einen kostenlosen 24-Stunden-Test: Gib deine Daten ein und wir senden dir deine Test-Zugangsdaten.",
+      trialWaMessage: "Anfrage kostenloser 24-Std.-Test\nVollständiger Name: {name}\nE-Mail: {email}",
+      trialWaSend: "Testanfrage per WhatsApp senden",
     },
     form: {
       required: "Bitte füllen Sie alle Pflichtfelder aus.",
