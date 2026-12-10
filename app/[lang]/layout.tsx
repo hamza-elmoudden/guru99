@@ -2,16 +2,19 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { cacheLife } from "next/cache";
 import { Footer } from "@/components/Footer";
+import { FreeTrialPopup } from "@/components/FreeTrialPopup";
 import { JsonLd } from "@/components/JsonLd";
 import { Navbar } from "@/components/Navbar";
 import { ScrollToTop } from "@/components/ScrollToTop";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { getContactInfo, getFooter, getNavbar } from "@/lib/data";
 import { LOCALES, t } from "@/lib/i18n";
 import { graph, organizationNode, websiteNode } from "@/lib/jsonld";
 import { getI18n } from "@/lib/locale";
 import { getSlugPaths } from "@/lib/routes";
 import { siteUrl } from "@/lib/sanity/env";
-import { SITE_NAME, buildNav } from "@/lib/site";
+import { SITE_NAME, buildNav, whatsappLink } from "@/lib/site";
+import { FREE_TRIAL_HASH } from "@/lib/ui";
 import "../globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -52,6 +55,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
     currentYear(),
   ]);
   const nav = buildNav(navbar, locale);
+  const wa = whatsappLink(contact);
 
   return (
     <html lang={locale} className={`${jakarta.variable} scroll-smooth motion-reduce:scroll-auto`}>
@@ -69,6 +73,8 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
         />
         <main className="flex-1">{children}</main>
         <ScrollToTop label={ui.backToTop} />
+        <FreeTrialPopup href={href(`/contact#${FREE_TRIAL_HASH}`)} labels={ui.trial} />
+        {wa && <WhatsAppButton href={wa} label={ui.order.whatsapp} />}
         <Footer footer={footer} contact={contact} nav={nav} year={year} />
       </body>
     </html>

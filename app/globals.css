@@ -65,6 +65,8 @@
   --icon-accent-ink: #ffb84d;
   --success: #34d399; /* check marks */
   --highlight: #a9b8ff;
+  --whatsapp: #25d366; /* WhatsApp brand green */
+  --whatsapp-hover: #1ebe5a;
   --badge-bg: rgba(79, 124, 255, 0.12);
   --badge-text: #b4c4ff;
   --danger: #fb7185;
@@ -161,6 +163,8 @@
   --color-accent: var(--icon-accent); /* gold dots, stars (decorative) */
   --color-accent-ink: var(--icon-accent-ink); /* gold as text */
   --color-highlight: var(--highlight); /* mint fills & glows */
+  --color-whatsapp: var(--whatsapp); /* WhatsApp button */
+  --color-whatsapp-hover: var(--whatsapp-hover);
   --color-glow: var(--accent-from); /* indigo glows */
   --color-warm: var(--accent-to); /* violet glows (second accent stop) */
   --color-badge-bg: var(--badge-bg);

@@ -64,6 +64,7 @@ async function PlanDetails({ params }: Pick<PageProps<"/[lang]/plans/[slug]">, "
 
   const card = toPlanCard(plan, locale);
   const wa = whatsappLink(contact, `${ui.order.title}: ${card.title} (${card.price})`);
+  const waBase = whatsappLink(contact);
 
   return (
     <>
@@ -100,7 +101,7 @@ async function PlanDetails({ params }: Pick<PageProps<"/[lang]/plans/[slug]">, "
         </div>
 
         <div className="lg:sticky lg:top-[calc(var(--nav-h)+1.5rem)]">
-          <OrderForm planId={plan._id} whatsappHref={wa} locale={locale} labels={ui.order} />
+          <OrderForm planId={plan._id} planTitle={card.title} whatsappHref={wa} whatsappBase={waBase} locale={locale} labels={ui.order} />
         </div>
       </div>
     </>

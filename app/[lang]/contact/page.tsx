@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/ContactForm";
-import { IconChat, IconFacebook, IconMail, IconPin } from "@/components/Icons";
+import { IconFacebook, IconMail, IconPin, IconWhatsApp } from "@/components/Icons";
 import { PageHero } from "@/components/PageHero";
 import { getContactInfo } from "@/lib/data";
 import { getI18n } from "@/lib/locale";
@@ -32,10 +32,10 @@ export default async function ContactPage() {
             <h2 className="sr-only">{ui.contact.label}</h2>
             {wa && (
               <a href={wa} className={`${infoCard} ${infoCardHover} text-fg`} target="_blank" rel="noopener noreferrer">
-                <span className={featureIcon} aria-hidden><IconChat /></span>
+                <span className={featureIcon} aria-hidden><IconWhatsApp size={20} /></span>
                 <div className="min-w-0 break-words whitespace-pre-line text-[0.95rem]">
                   <h3 className="mb-0.5 block text-[0.72rem] font-medium tracking-[0.04em] text-subtle uppercase">{ui.contact.whatsapp}</h3>
-                  {contact?.whatsapp}
+                  {ui.order.whatsapp}
                 </div>
               </a>
             )}
@@ -67,7 +67,7 @@ export default async function ContactPage() {
               </div>
             )}
           </div>
-          <ContactForm locale={locale} labels={ui.contact} />
+          <ContactForm locale={locale} labels={ui.contact} whatsappBase={wa} />
         </div>
       </section>
     </>
