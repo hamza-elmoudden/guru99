@@ -4,7 +4,7 @@ import { getI18n } from "@/lib/locale";
 import type { ContactInfo, Footer as FooterDoc } from "@/lib/sanity/types";
 import { SITE_NAME, whatsappLink, type NavItem } from "@/lib/site";
 import { btnAccent, btnLarge, btnOutline } from "@/lib/ui";
-import { IconArrowRight, IconChat, IconFacebook, IconMail, IconPin } from "./Icons";
+import { IconArrowRight, IconFacebook, IconMail, IconPin, IconWhatsApp } from "./Icons";
 import { Logo } from "./Logo";
 
 const heading = "mb-5 text-[0.8rem] font-semibold tracking-[0.06em] text-secondary uppercase";
@@ -89,7 +89,7 @@ export async function Footer({ footer, contact, nav, year }: Props) {
           <div className="flex gap-2">
             {wa && (
               <a href={wa} className={social} title="WhatsApp" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer">
-                <IconChat size={17} />
+                <IconWhatsApp size={17} />
               </a>
             )}
             {facebook && (
@@ -140,8 +140,8 @@ export async function Footer({ footer, contact, nav, year }: Props) {
           )}
           {wa && (
             <a href={wa} className={`${contactItem} hover:text-heading`} target="_blank" rel="noopener noreferrer">
-              <span className={contactIcon} aria-hidden><IconChat size={15} /></span>
-              {contact?.whatsapp}
+              <span className={contactIcon} aria-hidden><IconWhatsApp size={15} /></span>
+              WhatsApp
             </a>
           )}
           {facebook && (
