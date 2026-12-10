@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ChannelsSlider } from "@/components/ChannelsSlider";
+import { CountriesSection } from "@/components/CountriesSection";
 import { FaqSection } from "@/components/FaqSection";
 import { FeaturesSection } from "@/components/FeaturesSection";
 import { FreeTrialSection } from "@/components/FreeTrialSection";
@@ -46,6 +47,7 @@ export default async function HomePage() {
       <ChannelsSlider />
       <InfoSections sections={infoSections} mockup />
       <FeaturesSection />
+      <CountriesSection />
       <WaveDivider />
       <MoviesSlider />
       <WaveDivider variant="b" />

@@ -64,6 +64,24 @@ export function preferredLocale(available: readonly Locale[]): Locale {
   return available.includes(DEFAULT_LOCALE) ? DEFAULT_LOCALE : (available[0] ?? DEFAULT_LOCALE);
 }
 
+/** hreflang values each language's URL is listed under (one language can serve several countries). */
+const HREFLANGS: Record<Locale, readonly string[]> = {
+  nl: ["nl-BE", "nl-NL"],
+  fr: ["fr-BE", "fr-FR"],
+  de: ["de-DE", "de-BE"],
+  en: ["en"],
+};
+
+/**
+ * hreflang → URL for the given languages, shared by page metadata and the XML sitemap.
+ * `x-default` is the default language, matching where `/` redirects.
+ */
+export function hreflangMap(locales: readonly Locale[], url: (locale: Locale) => string): Record<string, string> {
+  if (!locales.length) return {};
+  const entries = locales.flatMap((l) => HREFLANGS[l].map((tag) => [tag, url(l)]));
+  return Object.fromEntries([...entries, ["x-default", url(preferredLocale(locales))]]);
+}
+
 /** Matches a leading locale segment, e.g. "/fr" in "/fr/plans". */
 export const LOCALE_PREFIX = new RegExp(`^/(${LOCALES.join("|")})(?=/|$)`);
 

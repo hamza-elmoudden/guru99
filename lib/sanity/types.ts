@@ -6,8 +6,8 @@ export type LocaleValue = { en?: string; fr?: string; nl?: string; de?: string }
 /** Per-language slugs (Studio `localeSlug`, projected to plain strings). Missing languages fall back to `en`. */
 export type LocaleSlugs = { en?: string | null; fr?: string | null; nl?: string | null; de?: string | null };
 
-/** Studio `localeKeywords`: one tag list per language. A legacy plain array is still tolerated. */
-export type LocaleKeywords = { en?: string[]; fr?: string[]; nl?: string[]; de?: string[] };
+/** Studio `localeKeywords`: comma-separated text per language. Documents not re-saved since the tag-list schema still hold arrays. */
+export type LocaleKeywords = { en?: string | string[]; fr?: string | string[]; nl?: string | string[]; de?: string | string[] };
 
 export type SanityImage = {
   _type?: "image";

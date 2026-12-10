@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { LOCALE_PREFIX, LOCALES, keywordsFor, localePath, preferredLocale, t, type Locale } from "./i18n";
+import { LOCALE_PREFIX, LOCALES, hreflangMap, keywordsFor, localePath, preferredLocale, t, type Locale } from "./i18n";
 import { siteUrl } from "./sanity/env";
 import { hasImage, urlFor } from "./sanity/image";
 import type { Seo } from "./sanity/types";
@@ -41,12 +41,19 @@ export function resolveCanonical(raw: string | null | undefined, locale: Locale)
   return `${siteUrl}${localized}${url.search}`;
 }
 
-const OG_LOCALES: Record<Locale, string> = { en: "en_US", fr: "fr_FR", nl: "nl_BE", de: "de_DE" };
+/** The first entry is the page's own og:locale; any others are listed as alternates. */
+const OG_LOCALES: Record<Locale, readonly string[]> = {
+  en: ["en_GB"],
+  fr: ["fr_FR", "fr_BE"],
+  nl: ["nl_BE"],
+  de: ["de_DE"],
+};
 
 /** Maps a Sanity `seo` object onto Next metadata, with page-level fallbacks. */
 export function buildMetadata(seo: Seo | undefined, fallback: Fallback, locale: Locale): Metadata {
   const tr = (f: Parameters<typeof t>[0]) => t(f, locale);
   const title = tr(seo?.metaTitle) || fallback.title || SITE_NAME;
+  const keywords = keywordsFor(seo?.keywords, locale);
   const description = tr(seo?.metaDescription) || fallback.description || undefined;
   const available = fallback.locales?.length ? fallback.locales : LOCALES;
   const url = (l: Locale) => `${siteUrl}${localePath(l, fallback.paths?.[l] ?? fallback.path)}`;
@@ -60,8 +67,7 @@ export function buildMetadata(seo: Seo | undefined, fallback: Fallback, locale: 
   const requested = fallback.requestPath ? `${siteUrl}${localePath(locale, fallback.requestPath)}` : url(locale);
   let languages: Record<string, string> | undefined;
   if (alternates.includes(locale) && requested === url(locale)) {
-    languages = Object.fromEntries(alternates.map((l) => [l, url(l)]));
-    languages["x-default"] = url(preferredLocale(alternates));
+    languages = hreflangMap(alternates, url);
   }
   const ogImage = hasImage(seo?.ogImage)
     ? urlFor(seo.ogImage).width(1200).height(630).fit("crop").url()
@@ -71,7 +77,7 @@ export function buildMetadata(seo: Seo | undefined, fallback: Fallback, locale: 
     // An editor-written metaTitle is used verbatim; fallbacks get the "| IPTV Pro" template.
     title: tr(seo?.metaTitle) ? { absolute: title } : title,
     description,
-    keywords: keywordsFor(seo?.keywords, locale).length ? keywordsFor(seo?.keywords, locale) : undefined,
+    keywords: keywords.length ? keywords : undefined,
     alternates: { canonical, languages },
     // Explicit, because a page-level `robots: undefined` would replace the layout default.
     robots: seo?.noIndex ? { index: false, follow: false } : { index: true, follow: true },
@@ -80,8 +86,8 @@ export function buildMetadata(seo: Seo | undefined, fallback: Fallback, locale: 
       description: tr(seo?.ogDescription) || description,
       url: canonical,
       siteName: SITE_NAME,
-      locale: OG_LOCALES[locale],
-      alternateLocale: LOCALES.filter((l) => l !== locale).map((l) => OG_LOCALES[l]),
+      locale: OG_LOCALES[locale][0],
+      alternateLocale: LOCALES.flatMap((l) => OG_LOCALES[l]).filter((tag) => tag !== OG_LOCALES[locale][0]),
       // Next's openGraph types have no "product"; product pages fall back to "website".
       type: seo?.ogType === "article" ? "article" : "website",
       images: ogImage ? [{ url: ogImage, width: 1200, height: 630 }] : undefined,

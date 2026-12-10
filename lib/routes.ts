@@ -1,7 +1,7 @@
 import "server-only";
 
 import { getRouteIndexData } from "./data";
-import { LOCALES, localePath, preferredLocale, slugFor, type Locale, type SlugPaths } from "./i18n";
+import { LOCALES, hreflangMap, localePath, preferredLocale, slugFor, type Locale, type SlugPaths } from "./i18n";
 import { siteUrl } from "./sanity/env";
 import { resolveCanonical } from "./seo";
 import type { LocaleSlugs, LocaleValue } from "./sanity/types";
@@ -198,11 +198,9 @@ export type SitemapUrl = {
 
 export async function getSitemapUrls(): Promise<SitemapUrl[]> {
   return (await getRouteIndex()).flatMap((entry) => {
-    const alternates: SitemapUrl["alternates"] = entry.indexed.map((l) => ({ hreflang: l, href: absoluteUrl(l, entry.paths[l]) }));
-    if (alternates.length) {
-      const d = preferredLocale(entry.indexed);
-      alternates.push({ hreflang: "x-default", href: absoluteUrl(d, entry.paths[d]) });
-    }
+    const alternates = Object.entries(hreflangMap(entry.indexed, (l) => absoluteUrl(l, entry.paths[l]))).map(
+      ([hreflang, href]) => ({ hreflang, href }),
+    );
     return entry.indexed.map((locale) => ({
       loc: absoluteUrl(locale, entry.paths[locale]),
       locale,
