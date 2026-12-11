@@ -9,7 +9,7 @@ import { OrderForm } from "@/components/OrderForm";
 import { toPlanCard } from "@/components/PricingSection";
 import { getContactInfo, getPlan } from "@/lib/data";
 import { getI18n } from "@/lib/locale";
-import { productNode } from "@/lib/jsonld";
+import { serviceNode } from "@/lib/jsonld";
 import { getRoute, slugParams } from "@/lib/routes";
 import { buildMetadata } from "@/lib/seo";
 import { whatsappLink } from "@/lib/site";
@@ -68,7 +68,7 @@ async function PlanDetails({ params }: Pick<PageProps<"/[lang]/plans/[slug]">, "
 
   return (
     <>
-      <JsonLd data={{ "@context": "https://schema.org", ...productNode(plan, locale) }} />
+      <JsonLd data={{ "@context": "https://schema.org", ...serviceNode(plan, locale) }} />
       <div className="mx-auto grid max-w-[1100px] grid-cols-[1.1fr_1fr] items-start gap-14 max-lg:grid-cols-1">
         <div>
           <Link href={href("/#plans")} className={backLink}>

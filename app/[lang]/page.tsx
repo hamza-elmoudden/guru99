@@ -13,7 +13,7 @@ import { PricingSection } from "@/components/PricingSection";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { getFaqPage, getHomePage, getInfoSections, getPlanSection, getPlans } from "@/lib/data";
 import { getI18n } from "@/lib/locale";
-import { faqNode, graph, productNode } from "@/lib/jsonld";
+import { faqNode, graph, serviceNode } from "@/lib/jsonld";
 import { buildMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -36,7 +36,7 @@ export default async function HomePage() {
   ]);
 
   const jsonLd = graph(
-    ...plans.map((plan) => productNode(plan, locale)),
+    ...plans.map((plan) => serviceNode(plan, locale)),
     ...(faq?.questions?.length ? [faqNode(faq, "/", tr(faq.title) || ui.faq.title, locale)] : []),
   );
 
