@@ -1,3 +1,4 @@
+import { AboutWhySections } from "@/components/AboutWhySections";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
@@ -51,6 +52,7 @@ export default async function PolicyPage() {
           </div>
         </div>
       </section>
+      <AboutWhySections />
     </>
   );
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AboutWhySections } from "@/components/AboutWhySections";
 import { ContactForm } from "@/components/ContactForm";
 import { IconFacebook, IconMail, IconPin, IconWhatsApp } from "@/components/Icons";
 import { PageHero } from "@/components/PageHero";
@@ -70,6 +71,7 @@ export default async function ContactPage() {
           <ContactForm locale={locale} labels={ui.contact} whatsappBase={wa} />
         </div>
       </section>
+      <AboutWhySections />
     </>
   );
 }

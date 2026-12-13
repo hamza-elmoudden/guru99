@@ -1,3 +1,4 @@
+import { AboutWhySections } from "@/components/AboutWhySections";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -33,6 +34,7 @@ export default async function BlogPage({ searchParams }: PageProps<"/[lang]/blog
           <PostList searchParams={searchParams} perPage={perPage} ui={ui.blog} base={href("/blog")} />
         </Suspense>
       </section>
+      <AboutWhySections />
     </>
   );
 }

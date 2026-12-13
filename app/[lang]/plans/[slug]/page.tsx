@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { AboutWhySections } from "@/components/AboutWhySections";
 import { FreeTrialSection } from "@/components/FreeTrialSection";
 import { JsonLd } from "@/components/JsonLd";
 import { OrderForm } from "@/components/OrderForm";
@@ -43,6 +44,7 @@ export default function PlanPage({ params }: PageProps<"/[lang]/plans/[slug]">) 
           <PlanDetails params={params} />
         </Suspense>
       </section>
+      <AboutWhySections whySurface="main" />
       <FreeTrialSection />
     </>
   );

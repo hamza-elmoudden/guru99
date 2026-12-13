@@ -43,7 +43,7 @@ export default async function HomePage() {
   return (
     <>
       {jsonLd["@graph"].length > 0 && <JsonLd data={jsonLd} />}
-      <Hero home={home} />
+      <Hero home={home} plans={plans} />
       <ChannelsSlider />
       <InfoSections sections={infoSections} mockup />
       <FeaturesSection />
