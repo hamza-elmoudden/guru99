@@ -111,6 +111,8 @@ const dictionary = {
     backToTop: "Back to top",
     hero: {
       live: "Live",
+      oneMonth: "1 month",
+      twelveMonths: "12 months",
       badge: "Professional IPTV Service",
       title: "Experience a World of Entertainment Without Limits",
       desc: "Enjoy thousands of live channels, movies, and series in stunning quality, anytime and anywhere.",
@@ -337,6 +339,8 @@ const dictionary = {
     backToTop: "Retour en haut",
     hero: {
       live: "En direct",
+      oneMonth: "1 mois",
+      twelveMonths: "12 mois",
       badge: "Service IPTV professionnel",
       title: "Un monde de divertissement sans limites",
       desc: "Profitez de milliers de chaînes en direct, de films et de séries en qualité exceptionnelle, à tout moment et partout.",
@@ -563,6 +567,8 @@ const dictionary = {
     backToTop: "Terug naar boven",
     hero: {
       live: "Live",
+      oneMonth: "1 maand",
+      twelveMonths: "12 maanden",
       badge: "Professionele IPTV-dienst",
       title: "Beleef een wereld van entertainment zonder grenzen",
       desc: "Geniet van duizenden live zenders, films en series in prachtige kwaliteit, altijd en overal.",
@@ -789,6 +795,8 @@ const dictionary = {
     backToTop: "Nach oben",
     hero: {
       live: "Live",
+      oneMonth: "1 Monat",
+      twelveMonths: "12 Monate",
       badge: "Professioneller IPTV-Dienst",
       title: "Erleben Sie grenzenlose Unterhaltung",
       desc: "Genießen Sie Tausende Live-Sender, Filme und Serien in beeindruckender Qualität – jederzeit und überall.",
