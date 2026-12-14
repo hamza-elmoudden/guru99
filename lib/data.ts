@@ -5,6 +5,7 @@ import * as q from "./sanity/queries";
 import type {
   AboutPage,
   BlogPage,
+  CommentsData,
   ContactInfo,
   FaqPage,
   Footer,
@@ -36,6 +37,10 @@ export const getPlans = async () =>
 
 export const getPlan = (slug: string) =>
   sanityFetch<Plan | null>(q.PLAN_BY_SLUG_QUERY, { slug });
+
+/** Shown reviews: of one plan when `planId` is given, otherwise all. */
+export const getComments = async (planId?: string) =>
+  (await sanityFetch<CommentsData | null>(q.COMMENTS_QUERY, { planId: planId ?? null })) ?? { total: 0, average: null, countries: [], comments: [] };
 
 export async function getPostsPage(page: number, perPage: number) {
   const start = (page - 1) * perPage;
