@@ -4,6 +4,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { IconFacebook, IconMail, IconPin, IconWhatsApp } from "@/components/Icons";
 import { PageHero } from "@/components/PageHero";
 import { getContactInfo } from "@/lib/data";
+import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { getI18n } from "@/lib/locale";
 import { buildMetadata } from "@/lib/seo";
 import { whatsappLink } from "@/lib/site";
@@ -72,6 +73,7 @@ export default async function ContactPage() {
         </div>
       </section>
       <AboutWhySections />
+      <TestimonialsSection />
     </>
   );
 }
