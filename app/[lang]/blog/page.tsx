@@ -8,6 +8,7 @@ import { PostCard } from "@/components/PostCard";
 import { getBlogPage, getPostsPage } from "@/lib/data";
 import type { Dict } from "@/lib/i18n";
 import { btnOutline, emptyNote, section } from "@/lib/ui";
+import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { getI18n } from "@/lib/locale";
 import { buildMetadata } from "@/lib/seo";
 
@@ -35,6 +36,7 @@ export default async function BlogPage({ searchParams }: PageProps<"/[lang]/blog
         </Suspense>
       </section>
       <AboutWhySections />
+      <TestimonialsSection />
     </>
   );
 }

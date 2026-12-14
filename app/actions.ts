@@ -2,7 +2,7 @@
 
 import { client } from "@/lib/sanity/client";
 import { DEFAULT_LOCALE, getDict, isLocale } from "@/lib/i18n";
-import { formatPhone } from "@/lib/phone";
+import { countryName, formatPhone, PHONE_COUNTRIES } from "@/lib/phone";
 
 export type FormState = { status: "idle" | "success" | "error"; message: string };
 
@@ -87,6 +87,41 @@ export async function createSubmission(_prev: FormState, form: FormData): Promis
     return { status: "success", message: ui.contact.success };
   } catch (err) {
     console.error("createSubmission failed", err);
+    return { status: "error", message: ui.form.failed };
+  }
+}
+
+/** Creates a hidden `comment` document; it appears on the site once "Show Comment" is turned on in the Studio. */
+export async function createComment(_prev: FormState, form: FormData): Promise<FormState> {
+  const ui = dictFor(form);
+  if (field(form, "website")) return { status: "success", message: ui.testimonials.success };
+
+  const fullname = field(form, "fullname", 80);
+  const country = field(form, "country", 2);
+  const stars = Number(field(form, "stars", 1));
+  const comment = field(form, "comment", 1000);
+  const planId = field(form, "planId", 100);
+
+  const validStars = Number.isInteger(stars) && stars >= 1 && stars <= 5;
+  const validCountry = PHONE_COUNTRIES.some((c) => c.iso === country);
+  if (!fullname || !comment || !validStars || !validCountry) return { status: "error", message: ui.form.required };
+
+  try {
+    const plan = planId
+      ? await client.fetch<{ _id: string } | null>(`*[_type == "plan" && _id == $id][0]{ _id }`, { id: planId })
+      : null;
+    await client.create({
+      _type: "comment",
+      fullname,
+      country: countryName(country),
+      stars,
+      comment,
+      show: false,
+      ...(plan ? { plan: { _type: "reference", _ref: plan._id } } : {}),
+    });
+    return { status: "success", message: ui.testimonials.success };
+  } catch (err) {
+    console.error("createComment failed", err);
     return { status: "error", message: ui.form.failed };
   }
 }
