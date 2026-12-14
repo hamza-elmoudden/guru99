@@ -76,6 +76,10 @@ const FLAGS: Record<FlagCode, React.ReactNode> = {
   ),
 };
 
+export function hasFlag(code: string): code is FlagCode {
+  return Object.hasOwn(FLAGS, code);
+}
+
 export function CountryFlag({ code, className }: { code: FlagCode; className?: string }) {
   return (
     <svg viewBox="0 0 60 40" className={className} aria-hidden preserveAspectRatio="xMidYMid slice">
