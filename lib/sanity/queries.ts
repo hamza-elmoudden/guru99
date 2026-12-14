@@ -80,6 +80,19 @@ export const POST_BY_SLUG_QUERY = `${PUBLISHED_POSTS}[${SLUG_MATCH}][0] {
   ${POST_CARD_FIELDS}, body, ${SEO}
 }`;
 
+// Visitor reviews: only those switched on in the Studio ("Show Comment").
+// $planId narrows them to one plan's reviews; null means all of them.
+const SHOWN_COMMENTS = `*[_type == "comment" && show == true && (!defined($planId) || plan._ref == $planId)]`;
+
+export const COMMENTS_QUERY = `{
+  "total": count(${SHOWN_COMMENTS}),
+  "average": math::avg(${SHOWN_COMMENTS}.stars),
+  "countries": array::unique(${SHOWN_COMMENTS}.country),
+  "comments": ${SHOWN_COMMENTS} | order(_createdAt desc) [0...30] {
+    _id, _createdAt, fullname, country, stars, comment, "planTitle": plan->title
+  }
+}`;
+
 // ── Route index (sitemaps + generateStaticParams) ─────────
 // Translations are per field, so a document "exists" in a language when its
 // title and main text are filled in that language (see lib/routes.ts).

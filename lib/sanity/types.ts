@@ -93,6 +93,24 @@ export type Plan = {
   seo?: Seo;
 };
 
+/** A visitor review. `country` is an ISO code when sent from the site, free text if typed in the Studio. */
+export type Comment = {
+  _id: string;
+  _createdAt: string;
+  fullname?: string;
+  country?: string;
+  stars?: number;
+  comment?: string;
+  planTitle?: LocaleValue;
+};
+
+export type CommentsData = {
+  total: number;
+  average: number | null;
+  countries: (string | null)[];
+  comments: Comment[];
+};
+
 export type Category = { _id: string; title?: LocaleValue; color?: string };
 
 export type Post = {
