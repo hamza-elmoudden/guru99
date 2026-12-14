@@ -2,7 +2,7 @@
 import { INTL_LOCALES, LOCALES, localePath, slugFor, t, type Locale } from "./i18n";
 import { siteUrl } from "./sanity/env";
 import { hasImage, urlFor } from "./sanity/image";
-import type { ContactInfo, FaqPage, Plan } from "./sanity/types";
+import type { CommentsData, ContactInfo, FaqPage, Plan } from "./sanity/types";
 import { SITE_NAME, currencyCode, whatsappLink } from "./site";
 
 export const ORG_ID = `${siteUrl}/#organization`;
@@ -58,11 +58,15 @@ const DELIVERY_CHANNEL: Record<Locale, string> = {
   de: "Sofortige digitale Lieferung per E-Mail",
 };
 
-/** A plan is a digital subscription, so it is a Service (no shipping, condition or SKU). */
-export function serviceNode(plan: Plan, locale: Locale) {
+/**
+ * A plan is a digital subscription, so it is a Service (no shipping, condition or SKU).
+ * Pass `reviews` (this plan's, as shown on the page) to add the rating; it is then also typed as a
+ * Product, because Google shows review stars for products but not for services.
+ */
+export function serviceNode(plan: Plan, locale: Locale, reviews?: CommentsData) {
   const url = `${siteUrl}${localePath(locale, `/plans/${slugFor(plan.slugs, locale)}`)}`;
   return {
-    "@type": "Service",
+    "@type": reviews?.total ? ["Product", "Service"] : "Service",
     "@id": `${url}#service`,
     url,
     name: t(plan.title, locale),
@@ -73,7 +77,6 @@ export function serviceNode(plan: Plan, locale: Locale) {
     provider: { "@id": ORG_ID },
     areaServed: areaServedNode(),
     availableChannel: { "@type": "ServiceChannel", name: DELIVERY_CHANNEL[locale], serviceUrl: url },
-    aggregateRating: ratingNode(plan),
     offers: {
       "@type": "Offer",
       url,
@@ -84,22 +87,30 @@ export function serviceNode(plan: Plan, locale: Locale) {
       seller: { "@id": ORG_ID },
       hasMerchantReturnPolicy: returnPolicyNode(locale),
     },
+    ...ratingNodes(reviews),
   };
 }
 
-/** Fixed star rating published for every plan that has sales. */
-const RATING_VALUE = 4.5;
-
-/** Uses the plan's sales count as the rating count; omitted when there are no sales. */
-function ratingNode(plan: Plan) {
-  const count = plan.salesCount ?? 0;
-  if (count < 1) return undefined;
+/** `aggregateRating` and `review` from visitor reviews; nothing when there are none. */
+function ratingNodes(reviews?: CommentsData) {
+  if (!reviews?.total || reviews.average == null) return {};
   return {
-    "@type": "AggregateRating",
-    ratingValue: RATING_VALUE,
-    bestRating: 5,
-    worstRating: 1,
-    ratingCount: count,
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: Number(reviews.average.toFixed(1)),
+      reviewCount: reviews.total,
+      bestRating: 5,
+      worstRating: 1,
+    },
+    review: reviews.comments
+      .filter((c) => c.fullname && c.comment && c.stars)
+      .map((c) => ({
+        "@type": "Review",
+        author: { "@type": "Person", name: c.fullname },
+        datePublished: c._createdAt.slice(0, 10),
+        reviewBody: c.comment,
+        reviewRating: { "@type": "Rating", ratingValue: c.stars, bestRating: 5, worstRating: 1 },
+      })),
   };
 }
 
