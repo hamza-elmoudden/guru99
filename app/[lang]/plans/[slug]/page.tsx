@@ -8,7 +8,8 @@ import { FreeTrialSection } from "@/components/FreeTrialSection";
 import { JsonLd } from "@/components/JsonLd";
 import { OrderForm } from "@/components/OrderForm";
 import { toPlanCard } from "@/components/PricingSection";
-import { getContactInfo, getPlan } from "@/lib/data";
+import { getComments, getContactInfo, getPlan } from "@/lib/data";
+import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { getI18n } from "@/lib/locale";
 import { serviceNode } from "@/lib/jsonld";
 import { getRoute, slugParams } from "@/lib/routes";
@@ -45,9 +46,19 @@ export default function PlanPage({ params }: PageProps<"/[lang]/plans/[slug]">) 
         </Suspense>
       </section>
       <AboutWhySections whySurface="main" />
+      <Suspense fallback={null}>
+        <PlanTestimonials params={params} />
+      </Suspense>
       <FreeTrialSection />
     </>
   );
+}
+
+/** This plan's reviews, with the plan preselected in the "write a review" form. */
+async function PlanTestimonials({ params }: Pick<PageProps<"/[lang]/plans/[slug]">, "params">) {
+  const { slug } = await params;
+  const plan = await getPlan(slug);
+  return plan ? <TestimonialsSection planId={plan._id} /> : null;
 }
 
 function PlanSkeleton() {
@@ -63,6 +74,7 @@ async function PlanDetails({ params }: Pick<PageProps<"/[lang]/plans/[slug]">, "
   const { slug } = await params;
   const [{ locale, ui, href }, plan, contact] = await Promise.all([getI18n(), getPlan(slug), getContactInfo()]);
   if (!plan) notFound();
+  const reviews = await getComments(plan._id);
 
   const card = toPlanCard(plan, locale);
   const wa = whatsappLink(contact, `${ui.order.title}: ${card.title} (${card.price})`);
@@ -70,7 +82,7 @@ async function PlanDetails({ params }: Pick<PageProps<"/[lang]/plans/[slug]">, "
 
   return (
     <>
-      <JsonLd data={{ "@context": "https://schema.org", ...serviceNode(plan, locale) }} />
+      <JsonLd data={{ "@context": "https://schema.org", ...serviceNode(plan, locale, reviews) }} />
       <div className="mx-auto grid max-w-[1100px] grid-cols-[1.1fr_1fr] items-start gap-14 max-lg:grid-cols-1">
         <div>
           <Link href={href("/#plans")} className={backLink}>
