@@ -91,17 +91,24 @@ export function serviceNode(plan: Plan, locale: Locale, reviews?: CommentsData) 
   };
 }
 
+/** The overall rating of the shown reviews; `undefined` when there are none. */
+function aggregateRatingNode(reviews?: CommentsData) {
+  if (!reviews?.total || reviews.average == null) return undefined;
+  return {
+    "@type": "AggregateRating",
+    ratingValue: Number(reviews.average.toFixed(1)),
+    reviewCount: reviews.total,
+    bestRating: 5,
+    worstRating: 1,
+  };
+}
+
 /** `aggregateRating` and `review` from visitor reviews; nothing when there are none. */
 function ratingNodes(reviews?: CommentsData) {
-  if (!reviews?.total || reviews.average == null) return {};
+  const aggregateRating = aggregateRatingNode(reviews);
+  if (!reviews || !aggregateRating) return {};
   return {
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: Number(reviews.average.toFixed(1)),
-      reviewCount: reviews.total,
-      bestRating: 5,
-      worstRating: 1,
-    },
+    aggregateRating,
     review: reviews.comments
       .filter((c) => c.fullname && c.comment && c.stars)
       .map((c) => ({
@@ -152,6 +159,32 @@ export function faqNode(faq: FaqPage, path: string, name: string, locale: Locale
       name: t(item.question, locale),
       acceptedAnswer: { "@type": "Answer", text: t(item.answer, locale) },
     })),
+  };
+}
+
+/**
+ * The home page, with the overall rating of all shown reviews. When it lists the FAQ it is one node
+ * typed as both WebPage and FAQPage, so the page is not described twice.
+ */
+export function homePageNode(
+  page: { name: string; description?: string },
+  faq: FaqPage | null,
+  reviews: CommentsData,
+  locale: Locale,
+) {
+  const url = `${siteUrl}${localePath(locale, "/")}`;
+  const questions = faq?.questions?.length ? faqNode(faq, "/", page.name, locale) : undefined;
+  return {
+    ...questions,
+    "@type": questions ? ["WebPage", "FAQPage"] : "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: page.name,
+    description: page.description || undefined,
+    inLanguage: locale,
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": ORG_ID },
+    aggregateRating: aggregateRatingNode(reviews),
   };
 }
 
