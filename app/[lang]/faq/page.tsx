@@ -5,6 +5,7 @@ import { WaveDivider } from "@/components/WaveDivider";
 import { MoviesSlider } from "@/components/MoviesSlider";
 import { PageHero } from "@/components/PageHero";
 import { getFaqPage } from "@/lib/data";
+import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { getI18n } from "@/lib/locale";
 import { faqNode, graph } from "@/lib/jsonld";
 import { buildMetadata } from "@/lib/seo";
@@ -24,6 +25,7 @@ export default async function FaqPage() {
       <PageHero label={ui.faq.label} title={title} />
       <WaveDivider variant="f" />
       <FaqSection faq={faq} showHeader={false} />
+      <TestimonialsSection />
       <MoviesSlider />
     </>
   );
