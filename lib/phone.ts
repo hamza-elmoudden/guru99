@@ -50,6 +50,17 @@ export const PHONE_COUNTRIES = [
 
 export const DEFAULT_PHONE_COUNTRY = "BE";
 
+const ENGLISH_REGIONS = new Intl.DisplayNames(["en"], { type: "region" });
+
+/** English country name for an ISO code; how reviews store the country in Sanity. */
+export const countryName = (iso: string) => ENGLISH_REGIONS.of(iso) ?? iso;
+
+/** ISO code for a stored country (English name or code); undefined if it isn't in the list. */
+export function countryCode(value: string): string | undefined {
+  const wanted = value.trim().toLowerCase();
+  return PHONE_COUNTRIES.find((c) => c.iso.toLowerCase() === wanted || countryName(c.iso).toLowerCase() === wanted)?.iso;
+}
+
 /**
  * Builds the stored number from the selected country and the typed number.
  * Returns null if the country is not in the list or the number isn't 4–15 digits.
