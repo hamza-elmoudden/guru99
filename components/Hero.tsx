@@ -107,8 +107,13 @@ export async function Hero({ home, plans }: { home: HomePage; plans: Plan[] }) {
               <li key={months}>
                 <Link
                   href={href(`/plans/${slugFor(plan.slugs, locale)}`)}
-                  className="block h-full rounded-2xl border-2 border-accent bg-white/[0.05] p-5 shadow-[0_0_32px_-8px_var(--icon-accent)] transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.08] hover:shadow-[0_0_44px_-6px_var(--icon-accent)] md:backdrop-blur-md max-[480px]:p-4"
+                  className="relative block h-full rounded-2xl border-2 border-accent bg-white/[0.05] p-5 shadow-[0_0_32px_-8px_var(--icon-accent)] transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.08] hover:shadow-[0_0_44px_-6px_var(--icon-accent)] md:backdrop-blur-md max-[480px]:p-4"
                 >
+                  {months === 12 && (
+                    <span className="absolute -top-3 right-3 rounded-full bg-accent px-2.5 py-0.5 text-[0.7rem] font-bold whitespace-nowrap text-scrim shadow-badge">
+                      {ui.plans.bestSeller}
+                    </span>
+                  )}
                   <span className="mb-2 block text-[0.85rem] font-medium text-muted">{label}</span>
                   <span className="block text-[2rem] leading-none font-extrabold tracking-[-0.03em] text-gradient-accent">
                     {formatPrice(price, plan.currency)}
