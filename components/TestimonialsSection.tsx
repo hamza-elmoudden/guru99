@@ -7,8 +7,8 @@ import { getI18n } from "@/lib/locale";
 import { countryCode, PHONE_COUNTRIES } from "@/lib/phone";
 import { section, sectionEyebrow, sectionHeadCenter, sectionSubCenter, sectionTitle, surfaces, type Surface } from "@/lib/ui";
 
-/** Below this many reviews the scrolling rows would show gaps, so the cards are laid out statically. */
-const MARQUEE_MIN = 10;
+/** From this many reviews they are split over two rows scrolling in opposite directions. */
+const TWO_ROWS_MIN = 10;
 
 const fill = (template: string, n: number | string) => template.replaceAll("{n}", String(n));
 
@@ -78,7 +78,8 @@ function Row({ cards, reverse, rating }: { cards: Card[]; reverse?: boolean; rat
       {/* Each review is rendered once; MarqueeTrack adds the hidden copy for the loop in the browser. */}
       <MarqueeTrack
         as="ul"
-        className={`flex w-max gap-6 py-2 hover:[animation-play-state:paused] motion-reduce:animate-none! ${
+        speed={30}
+        className={`flex w-max gap-6 py-2 pr-6 hover:[animation-play-state:paused] motion-reduce:animate-none! motion-reduce:[&>[aria-hidden]]:hidden ${
           reverse ? "data-ready:animate-[scroll-rtl_70s_linear_infinite]" : "data-ready:animate-[scroll-ltr_60s_linear_infinite]"
         }`}
       >
@@ -167,19 +168,13 @@ export async function TestimonialsSection({ id = "reviews", surface = "warm", pl
         )}
       </div>
 
-      {cards.length >= MARQUEE_MIN ? (
+      {cards.length >= TWO_ROWS_MIN ? (
         <div className="grid gap-6">
           <Row cards={cards.slice(0, half)} rating={t.rating} />
           <Row cards={cards.slice(half)} rating={t.rating} reverse />
         </div>
       ) : (
-        cards.length > 0 && (
-          <ul className="flex flex-wrap justify-center gap-6 px-6 max-[480px]:px-4">
-            {cards.map((c) => (
-              <ReviewCard key={c.id} c={c} ratingLabel={fill(t.rating, c.rating)} />
-            ))}
-          </ul>
-        )
+        cards.length > 0 && <Row cards={cards} rating={t.rating} />
       )}
 
       <div className="mx-auto mt-12 max-w-[600px] px-6 max-[480px]:px-4">
