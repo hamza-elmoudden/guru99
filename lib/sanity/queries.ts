@@ -16,7 +16,7 @@ const SEO = `seo {
 
 // ── Singletons ────────────────────────────────────────────
 export const HOME_PAGE_QUERY = `*[_type == "homePage"][0] {
-  title, shortDescription, ${SEO}
+  title, shortDescription, deviceSectionTitle, ${SEO}
 }`;
 
 export const ABOUT_PAGE_QUERY = `*[_type == "aboutPage"][0] {

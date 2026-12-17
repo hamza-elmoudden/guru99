@@ -31,6 +31,7 @@ export type Seo = {
 export type HomePage = {
   title?: LocaleValue;
   shortDescription?: LocaleValue;
+  deviceSectionTitle?: LocaleValue;
   seo?: Seo;
 } | null;
 
