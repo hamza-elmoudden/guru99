@@ -137,6 +137,32 @@ export const IconDevices = (p: IconProps) => (
   </Svg>
 );
 
+export const IconAndroid = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M4 18a8 8 0 0 1 16 0ZM7.5 11.5 5.5 8M16.5 11.5l2-3.5M9 14.5h.01M15 14.5h.01" />
+  </Svg>
+);
+
+export const IconWindows = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="m3 5.5 7-1V11H3ZM13 4.1 21 3v8h-8ZM3 13h7v6.5l-7-1ZM13 13h8v8l-8-1.1Z" />
+  </Svg>
+);
+
+export const IconSmartTv = (p: IconProps) => (
+  <Svg {...p}>
+    <rect x="2" y="4" width="20" height="13" rx="2" />
+    <path d="M8 21h8M10 8l5 2.5-5 2.5Z" />
+  </Svg>
+);
+
+export const IconTablet = (p: IconProps) => (
+  <Svg {...p}>
+    <rect x="5" y="2" width="14" height="20" rx="2" />
+    <path d="M11 18h2" />
+  </Svg>
+);
+
 export const IconClock = (p: IconProps) => (
   <Svg {...p}>
     <circle cx="12" cy="12" r="10" />
